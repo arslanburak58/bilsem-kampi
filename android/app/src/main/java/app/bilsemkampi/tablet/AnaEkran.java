@@ -35,8 +35,12 @@ import com.google.mlkit.vision.codescanner.GmsBarcodeScanner;
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions;
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
@@ -84,6 +88,12 @@ public class AnaEkran extends Activity {
             }
 
             @Override
+            public void onPageFinished(WebView v, String adres) {
+                v.evaluateJavascript("JSON.stringify({bs: !!(window.BS && BS.app && BS.yazi), tur: window.BS && BS.reg ? Object.keys(BS.reg).length : 0, ses: AndroidApp.sesDurumu()})",
+                        deger -> Log.i(TAG, "HAZIR " + deger));
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
                 if ("appassets.androidplatform.net".equals(u.getHost())) return false;
@@ -124,6 +134,10 @@ public class AnaEkran extends Activity {
                 @Override public void onDone(String id) { js("window.__ttsBitti", id); }
                 @Override public void onError(String id) { js("window.__ttsBitti", id); }
                 @Override public void onStop(String id, boolean kesildi) { js("window.__ttsBitti", id); }
+                @Override public void onRangeStart(String id, int bas, int son, int kare) {
+                    final String a = JSONObject.quote(id);
+                    web.post(() -> web.evaluateJavascript("(window.__ttsAralik||function(){})(" + a + "," + bas + ")", null));
+                }
             });
             sesDurumu = "hazir";
         });
@@ -132,23 +146,30 @@ public class AnaEkran extends Activity {
         web.loadUrl(ADRES);
     }
 
-    /** Türkçe sesler içinden en kalitelisini seçer (ağ gerektirmeyen, yüksek kaliteli olan öncelikli). */
-    private void enIyiSes() {
+    /** Kurulu Türkçe sesler, en kaliteliden başlayarak (eşitlikte internetsiz olan önce). */
+    private List<Voice> turkceSesler() {
+        List<Voice> l = new ArrayList<>();
         try {
             Set<Voice> sesler = tts.getVoices();
-            if (sesler == null) return;
-            Voice en = null;
-            int enPuan = -1;
+            if (sesler == null) return l;
             for (Voice v : sesler) {
                 if (v.getLocale() == null || !"tr".equals(v.getLocale().getLanguage())) continue;
                 if (v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
-                int puan = v.getQuality() * 10 + (v.isNetworkConnectionRequired() ? 0 : 5);
-                if (puan > enPuan) { enPuan = puan; en = v; }
+                l.add(v);
             }
-            if (en != null) tts.setVoice(en);
-        } catch (Exception e) {
-            Log.w(TAG, "ses seçilemedi", e);
-        }
+        } catch (Exception e) { Log.w(TAG, "sesler okunamadı", e); }
+        Collections.sort(l, (a, b) -> {
+            int pa = a.getQuality() * 10 + (a.isNetworkConnectionRequired() ? 0 : 5);
+            int pb = b.getQuality() * 10 + (b.isNetworkConnectionRequired() ? 0 : 5);
+            return pb != pa ? pb - pa : a.getName().compareTo(b.getName());
+        });
+        return l;
+    }
+
+    /** Türkçe sesler içinden en kalitelisini seçer. */
+    private void enIyiSes() {
+        List<Voice> l = turkceSesler();
+        if (!l.isEmpty()) try { tts.setVoice(l.get(0)); } catch (Exception e) { Log.w(TAG, "ses seçilemedi", e); }
     }
 
     /** Ağ gelince web tarafına haber verir (bekleyen sonuçları göndersin). */
@@ -189,6 +210,34 @@ public class AnaEkran extends Activity {
             Bundle p = new Bundle();
             p.putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, AudioManager.STREAM_MUSIC);
             tts.speak(metin, TextToSpeech.QUEUE_FLUSH, p, id);
+        }
+
+        /** Tonu da ayarlanabilen okuma (vurgulu sözcükler biraz daha tiz ve yavaş okunur). */
+        @JavascriptInterface public void konus2(String metin, float hiz, float ton, String id) {
+            if ("hazir".equals(sesDurumu)) tts.setPitch(Math.max(0.7f, Math.min(1.5f, ton)));
+            konus(metin, hiz, id);
+        }
+
+        /** Seçilebilir Türkçe sesler: [{ad, etiket, kalite, ag}] */
+        @JavascriptInterface public String sesler() {
+            JSONArray a = new JSONArray();
+            if (!"hazir".equals(sesDurumu)) return a.toString();
+            int n = 0;
+            for (Voice v : turkceSesler()) {
+                n++;
+                try {
+                    String k = v.getQuality() >= Voice.QUALITY_HIGH ? "yüksek kalite" : "normal kalite";
+                    String etiket = "Ses " + n + " (" + k + (v.isNetworkConnectionRequired() ? ", internetle" : ", internetsiz") + ")";
+                    a.put(new JSONObject().put("ad", v.getName()).put("etiket", etiket).put("kalite", v.getQuality()).put("ag", v.isNetworkConnectionRequired()));
+                } catch (Exception e) { Log.w(TAG, "ses listesi", e); }
+            }
+            return a.toString();
+        }
+
+        @JavascriptInterface public boolean sesSec(String ad) {
+            if (!"hazir".equals(sesDurumu) || ad == null) return false;
+            for (Voice v : turkceSesler()) if (ad.equals(v.getName())) { try { tts.setVoice(v); return true; } catch (Exception e) { return false; } }
+            return false;
         }
 
         @JavascriptInterface public void sustur() { if (tts != null) tts.stop(); }

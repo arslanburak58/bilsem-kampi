@@ -110,27 +110,27 @@
     $('#qType').textContent = warm ? 'Alıştırma sorusu' : ses.mode === 'sinav' ? `Soru ${ses.i + 1} / ${ses.order.length}` : ses.mode === 'pratik' && ses.ids.length === 1 ? `Seviye ${lvl}` : g.title;
     $('#fb').hidden = true; $('#fb').className = 'fb';
     $('#opts').innerHTML = ''; $('#stem').innerHTML = ''; $('#task').innerHTML = '';
-    $('#qText').textContent = q.text || q.say || '';
+    BS.yazi.goster($('#qText'), q.text || q.say || '', SORU);
     $('#replay').hidden = !q.play || (ses.mode === 'sinav' && !warm);
     locked = true;
 
     if (q.memory) {
       $('#stem').innerHTML = `<div class="memo">${q.memory.show}</div><div class="memobar"><i></i></div>`;
-      if (q.memory.say) $('#qText').textContent = q.memory.say;
+      if (q.memory.say) BS.yazi.goster($('#qText'), q.memory.say, SORU);
       const bar = $('.memobar i');
       bar.style.transition = `width ${q.memory.ms}ms linear`;
       requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = '0%'; }));
-      if (S.settings.autoRead && q.memory.say) A.say(q.memory.say);
+      if (S.settings.autoRead && q.memory.say) A.say(q.memory.say, { el: $('#qText') });
       await A.wait(q.memory.ms);
       if (cur.q !== q) return;
-      $('#qText').textContent = q.text || q.say || '';
+      BS.yazi.goster($('#qText'), q.text || q.say || '', SORU);
     }
     $('#stem').innerHTML = q.stem || '';
     if (q.kind === 'task') { renderTask(q); return; }
     $('#opts').className = 'opts c' + (q.cols || Math.min(q.options.length, 4)) + (q.optClass ? ' ' + q.optClass : '');
     $('#opts').innerHTML = q.options.map((h, k) => `<button class="opt" data-k="${k}"><em>${'ABCDEF'[k]}</em>${h}</button>`).join('');
     $$('#opts .opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
-    if (S.settings.autoRead || ses.mode === 'sinav') await A.say(q.say);
+    if (S.settings.autoRead || ses.mode === 'sinav') await A.say(q.say, { el: $('#qText') });
     if (cur.q !== q) return;
     if (q.play) await playStim(q);
     if (cur.q !== q) return;
@@ -194,23 +194,24 @@
     if (!ok && k >= 0) btns[k].classList.add('wrong');
     feedback(ok, q.explain);
   }
+  const SORU = { anahtar: true, ikon: true };
   function feedback(ok, explain) {
     const fb = $('#fb');
     fb.hidden = false; fb.className = 'fb ' + (ok ? 'good' : 'bad');
     const praise = ['Harika!', 'Süpersin!', 'Aferin!', 'Çok güzel!', 'Bravo!', 'Doğru!'];
-    $('#fbMsg').textContent = ok ? ses.R.pick(praise) : 'Olsun, birlikte bakalım.';
+    BS.yazi.goster($('#fbMsg'), ok ? ses.R.pick(praise) : 'Olsun, birlikte bakalım.');
     const task = cur && cur.q && cur.q.kind === 'task';
-    $('#fbWhy').textContent = (!ok || task) && explain ? explain : '';
+    BS.yazi.goster($('#fbWhy'), (!ok || task) && explain ? explain : '');
     if (ok) A.melody([72, 76, 79], 0.09, { tim: 'ksilofon', vol: 0.6 }); else A.melody([60, 58], 0.16, { tim: 'ksilofon', vol: 0.4 });
-    if (!ok && explain && S.settings.autoRead) setTimeout(() => A.say(explain), 450);
+    if (!ok && explain && S.settings.autoRead) setTimeout(() => A.say(explain, { el: $('#fbWhy') }), 450);
     if (ok && !task) setTimeout(() => { if (ses && cur.answered && !$('#play').hidden && $('#fb').classList.contains('good')) advance(); }, 1300);
   }
   const advance = () => { if (!cur.warm) ses.i++; next(); };
   $('#fbNext').onclick = advance;
   /** Oyun içi bilgi penceresi (alert yerine) */
   function modal(title, text, btn, then) {
-    $('#infoT').textContent = title; $('#infoP').textContent = text; $('#infoB').textContent = btn;
-    $('#info').hidden = false; A.say(text);
+    $('#infoT').textContent = title; BS.yazi.goster($('#infoP'), text); $('#infoB').textContent = btn;
+    $('#info').hidden = false; A.say(text, { el: $('#infoP') });
     $('#infoB').onclick = () => { $('#info').hidden = true; A.hush(); then(); };
   }
 
@@ -232,14 +233,14 @@
     };
     locked = false; cur.t = Date.now();
     (async () => {
-      if (S.settings.autoRead || q.waitSay) await A.say(q.say);
+      if (S.settings.autoRead || q.waitSay) await A.say(q.say, { el: $('#qText') });
       if (cur.q !== q) return;
       q.render($('#task'), api);
     })();
   }
 
   $('#replay').onclick = () => { if (cur?.q?.play && !$('#replay').disabled) { A.hush(); playStim(cur.q); } };
-  $('#readAgain').onclick = () => { if (cur?.q) A.say($('#qText').textContent); };
+  $('#readAgain').onclick = () => { if (cur?.q) { A.hush(); A.say($('#qText').dataset.yazi || $('#qText').textContent, { el: $('#qText') }); } };
   $('#quit').onclick = () => { if (ses && ses.log.length) finish(); else home(); };
 
   /* ---------- Sonuç ---------- */
@@ -337,7 +338,7 @@
     $('#vExams').innerHTML = S.exams.length ? S.exams.map(e => `<li>${esc(e.d)} · ${esc(e.title)}: <b>${e.ok}/${e.n}</b> (${e.min} dk)</li>`).join('') : '<li>Henüz deneme sınavı yok.</li>';
     // Ayarlar
     const vs = A.voices();
-    $('#setVoice').innerHTML = vs.length ? vs.map(v => `<option ${v.name === S.settings.voice ? 'selected' : ''}>${esc(v.name)}</option>`).join('') : '<option value="">Türkçe ses bulunamadı</option>';
+    $('#setVoice').innerHTML = vs.length ? vs.map(v => `<option value="${esc(v.name)}" ${v.name === S.settings.voice ? 'selected' : ''}>${esc(v.label || v.name)}</option>`).join('') : '<option value="">Türkçe ses bulunamadı</option>';
     $('#setRate').value = S.settings.rate; $('#setAuto').checked = S.settings.autoRead; $('#setTimer').checked = S.settings.timer;
     $('#setMin').value = S.settings.sessionMin;
     BS.plan.veliForm(); BS.sync.render();
@@ -352,7 +353,7 @@
   $('#setAuto').onchange = e => { S.settings.autoRead = e.target.checked; BS.save(); };
   $('#setTimer').onchange = e => { S.settings.timer = e.target.checked; BS.save(); };
   $('#setMin').onchange = e => { S.settings.sessionMin = +e.target.value; BS.save(); };
-  $('#testVoice').onclick = () => A.say('Merhaba! Ben Bilge. Seninle birlikte oynayacağız.');
+  $('#testVoice').onclick = () => { A.hush(); A.say('Merhaba! Ben Bilge. Bir ses duyacaksın. Sonra o sesi "na" diye söyle. Hadi başlayalım!'); };
   $('#testSound').onclick = () => A.melody([60, 64, 67, 72], 0.4);
   $('#resetAll').onclick = () => { $('#resetBox').hidden = false; };
   $('#resetNo').onclick = () => { $('#resetBox').hidden = true; };

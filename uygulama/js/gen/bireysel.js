@@ -88,7 +88,7 @@
       async function stim() { mark('s'); await o.play(A); mark(null); }
       const judge = (txt) => {
         btns.innerHTML = `<button class="bigbtn" data-v="1">Doğru söyledi ✓</button><button class="bigbtn alt" data-v="0">Tam olmadı</button>`;
-        st.textContent = txt;
+        BS.yazi.goster(st, txt);
         btns.querySelectorAll('button').forEach(b => b.onclick = () => finish(b.dataset.v === '1', b.dataset.v === '1' ? 'Veli değerlendirmesi: doğru.' : 'Veli değerlendirmesi: bir daha deneyelim.'));
       };
       function finish(ok, note) {
@@ -99,7 +99,7 @@
       }
       async function record() {
         btns.innerHTML = '<button class="bigbtn alt" id="sStop">Bitirdim</button>';
-        st.textContent = o.mode === 'sarki' ? 'Şimdi şarkıyı bu sesten başlayarak söyle!' : 'Şimdi sen söyle: "naaa"';
+        BS.yazi.goster(st, o.mode === 'sarki' ? 'Şimdi şarkıyı bu sesten başlayarak söyle!' : 'Şimdi sen söyle: "naaa"');
         frames = []; t0 = performance.now();
         let voicedAt = 0, lastVoice = 0, stopped = false;
         const stop = () => { if (stopped) return; stopped = true; A.micStop(); analyse(); };
@@ -115,7 +115,7 @@
       }
       function analyse() {
         const segs = segments(frames).filter(s => s.t1 - s.t0 >= (o.mode === 'tek' ? 0.3 : 0.18));
-        if (!segs.length) { st.textContent = 'Sesini duyamadım. Biraz daha yüksek sesle, tableti yakına alarak dene.'; return retry(); }
+        if (!segs.length) { BS.yazi.goster(st, 'Sesini duyamadım. Biraz daha yüksek sesle, tableti yakına alarak dene.'); return retry(); }
         const S = segs.map(s => s.m), off = octaveFit(S, o.targets), Sf = S.map(s => s + off);
         let ok = false, msg = '';
         if (o.mode === 'tek') {
@@ -136,18 +136,18 @@
           const first = Sf[0], d = first - o.targets[0];
           ok = Math.abs(d) <= 0.8;
           msg = (ok ? 'Şarkıya doğru sesten başladın. ' : `Şarkıya verilen sesten biraz ${d < 0 ? 'kalın' : 'ince'} başladın. `) + 'Şarkının geri kalanını siz dinleyerek değerlendirin.';
-          st.textContent = msg; draw();
+          BS.yazi.goster(st, msg); draw();
           btns.innerHTML = `<button class="bigbtn" data-v="1">Tonu korudu ✓</button><button class="bigbtn alt" data-v="0">Kaydı</button><button class="bigbtn alt" data-v="r">Bir daha</button>`;
           btns.querySelectorAll('button').forEach(b => b.onclick = () => b.dataset.v === 'r' ? again() : finish(b.dataset.v === '1' && ok, msg));
           return;
         }
-        st.textContent = msg; draw();
+        BS.yazi.goster(st, msg); draw();
         btns.innerHTML = `<button class="bigbtn" id="sOk">Tamam</button><button class="bigbtn alt" id="sAgain">Bir daha dene</button>`;
         box.querySelector('#sOk').onclick = () => finish(ok, msg);
         box.querySelector('#sAgain').onclick = again;
       }
       function retry() { btns.innerHTML = `<button class="bigbtn" id="sAgain">Tekrar dene</button><button class="bigbtn alt" id="sSkip">Geç</button>`; box.querySelector('#sAgain').onclick = again; box.querySelector('#sSkip').onclick = () => finish(false, 'Bir dahaki sefere daha yüksek sesle söyleyelim.'); }
-      async function again() { btns.innerHTML = ''; st.textContent = 'Tekrar dinle…'; await stim(); await A.wait(300); if (A.micAvailable()) record(); else judge('Şimdi söyle. Sonra veli değerlendirsin.'); }
+      async function again() { btns.innerHTML = ''; BS.yazi.goster(st, 'Tekrar dinle…'); await stim(); await A.wait(300); if (A.micAvailable()) record(); else judge('Şimdi söyle. Sonra veli değerlendirsin.'); }
       box.querySelector('[data-k="s"]').onclick = async () => { if (!done) { A.micStop(); await stim(); } };
       await A.wait(200);
       await stim();
@@ -194,11 +194,11 @@
         // Kullanıcının aralıklarını ritmin toplam süresine ölçekle (vuruş birimi), son nota ritimdeki gibi
         const ud = taps.length > 1 ? U.map(u => u * sT0 / sU0 / tempo).concat([durs[durs.length - 1]]) : [1];
         box.querySelector('#tCmp').innerHTML = `<div class="cmp"><span>Ritim</span>${rhythmPic(durs, 320, 44)}<span>Sen</span>${rhythmPic(ud, 320, 44)}</div>`;
-        st.textContent = msg;
+        BS.yazi.goster(st, msg);
         const bb = box.querySelector('#tBtns');
         bb.innerHTML = '<button class="bigbtn" id="tOk">Tamam</button><button class="bigbtn alt" id="tAgain">Bir daha dene</button>';
         box.querySelector('#tOk').onclick = () => { done = true; bb.innerHTML = ''; api.done({ ok, note: msg }); };
-        box.querySelector('#tAgain').onclick = () => { bb.innerHTML = ''; box.querySelector('#tCmp').innerHTML = ''; st.textContent = 'Tekrar dinle…'; stim(); };
+        box.querySelector('#tAgain').onclick = () => { bb.innerHTML = ''; box.querySelector('#tCmp').innerHTML = ''; BS.yazi.goster(st, 'Tekrar dinle…'); stim(); };
       }
       box.querySelector('[data-k="s"]').onclick = () => { if (!done && !taps.length) stim(); };
       await A.wait(200); await stim();

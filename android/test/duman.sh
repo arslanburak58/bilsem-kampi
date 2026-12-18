@@ -8,6 +8,7 @@ adb shell wm size 1280x800
 adb shell wm density 200
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb logcat -c
 adb shell am start -n $PKG/.AnaEkran
 sleep 20
@@ -33,19 +34,23 @@ PY
   echo "dokun $1 -> $b"; adb shell input tap $b
 }
 
+HATA=0
 foto 1-ana
-dokun "göreve başla" && sleep 8 && foto 2-soru
+dokun "göreve başla" || HATA=1; sleep 6; foto 2-soru; sleep 4; foto 2b-soru
 adb shell input keyevent KEYCODE_BACK; sleep 3; foto 3-geri
-dokun "Genel yetenek" && sleep 4 && foto 4-genel
+dokun "Genel yetenek" || HATA=1; sleep 4; foto 4-genel
 adb shell input keyevent KEYCODE_BACK; sleep 3
-dokun "Müzik: jüri" && sleep 4 && foto 5-juri
-adb shell input keyevent KEYCODE_BACK; sleep 3
-dokun "Veli köşesi" && sleep 2 && foto 6-veli-kapisi
+dokun "Müzik: jüri" || HATA=1; sleep 4; foto 5-juri
+dokun "Tek sesi söyle" || HATA=1; sleep 5; foto 6-tek-ses; sleep 5; foto 6b-tek-ses
+adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input keyevent KEYCODE_BACK; sleep 3
+dokun "Veli köşesi" || HATA=1; sleep 2; foto 7-veli-kapisi
 
 adb logcat -d -s BilsemWeb:I > ekran/konsol.txt
 adb logcat -d > ekran/logcat.txt
 adb shell dumpsys activity activities | grep -i "mResumedActivity" > ekran/etkinlik.txt || true
 echo "--- konsol ---"; cat ekran/konsol.txt | tail -40
+grep -q 'HAZIR .*bs.*true' ekran/konsol.txt || { echo "UYGULAMA YÜKLENMEDİ (HAZIR satırı yok)"; exit 1; }
+[ "$HATA" = 0 ] || { echo "BAZI DÜĞMELER BULUNAMADI"; exit 1; }
 if grep -q "FATAL EXCEPTION" ekran/logcat.txt; then echo "UYGULAMA ÇÖKTÜ"; grep -A20 "FATAL EXCEPTION" ekran/logcat.txt; exit 1; fi
 if grep -qE "ERROR .*(Uncaught|TypeError|ReferenceError|SyntaxError)" ekran/konsol.txt; then echo "JS HATASI"; exit 1; fi
 echo "DUMAN TESTİ GEÇTİ"

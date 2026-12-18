@@ -206,13 +206,26 @@ BS.audio = (() => {
   // Android uygulamasında WebView'de speechSynthesis yok: yerel TextToSpeech köprüsü kullanılır
   const AND = window.AndroidApp && typeof window.AndroidApp.konus === 'function' ? window.AndroidApp : null;
   const andReady = () => { try { return !!(AND && AND.sesHazir()); } catch (e) { return false; } };
-  const andWait = {};
-  window.__ttsBitti = id => { const f = andWait[id]; if (f) { delete andWait[id]; f(); } };
+  const andWait = {}, andAralik = {};
+  window.__ttsBitti = id => { delete andAralik[id]; const f = andWait[id]; if (f) { delete andWait[id]; f(); } };
+  window.__ttsAralik = (id, bas) => { const f = andAralik[id]; if (f) f(bas); };
+  let andSecildi = false;
   let trVoice = null, claudeTts = null, ttsTried = false;
-  function voices() { if (AND) return andReady() ? [{ name: 'Android Türkçe ses', lang: 'tr-TR' }] : []; return synth ? synth.getVoices().filter(v => /^tr/i.test(v.lang)) : []; }
+  function voices() {
+    if (AND) {
+      if (!andReady()) return [];
+      try { if (AND.sesler) { const l = JSON.parse(AND.sesler()); if (l.length) return l.map(v => ({ name: v.ad, label: v.etiket, lang: 'tr-TR' })); } } catch (e) { }
+      return [{ name: 'Android Türkçe ses', lang: 'tr-TR' }];
+    }
+    return synth ? synth.getVoices().filter(v => /^tr/i.test(v.lang)) : [];
+  }
   function pickVoice() {
-    const vs = voices(), want = BS.store.settings.voice;
-    trVoice = vs.find(v => v.name === want) || vs.find(v => /yelda|google|seda|tr-TR-.*Neural/i.test(v.name)) || vs[0] || null;
+    const want = BS.store.settings.voice;
+    if (AND) { if (andReady() && want && AND.sesSec) { try { AND.sesSec(want); } catch (e) { } } andSecildi = andReady(); return; }
+    const vs = voices();
+    // Doğallık sırası: yapay sinir ağı sesleri > Google (Chrome) > diğerleri > Yelda (kompakt)
+    trVoice = vs.find(v => v.name === want) || vs.find(v => /neural|natural|doğal/i.test(v.name)) || vs.find(v => /google/i.test(v.name))
+      || vs.find(v => /premium|enhanced|gelişmiş/i.test(v.name)) || vs.find(v => !/yelda/i.test(v.name)) || vs[0] || null;
   }
   if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
   async function claudeVoice() {
@@ -221,16 +234,17 @@ BS.audio = (() => {
     return claudeTts;
   }
   let sayToken = 0;
-  /** Metni Türkçe okur; okuma bitince çözülür. Ses yoksa metin uzunluğu kadar bekler. */
-  async function say(text) {
-    const my = ++sayToken;
-    if (!text) return;
+  const TON = 1.08; // biraz sıcak, çocukla konuşur gibi
+  /** Tek parçayı seçili motorla okur. kelime(ci): o an okunan kelimenin karakter konumu */
+  function soyle(text, rate, pitch, my, kelime) {
     if (andReady()) {
+      if (!andSecildi) pickVoice();
       return new Promise(res => {
-        const id = 'u' + my;
-        const guard = setTimeout(() => { delete andWait[id]; res(); }, 2500 + text.length * 120);
+        const id = 'u' + my + '_' + Math.random().toString(36).slice(2, 7);
+        const guard = setTimeout(() => { delete andWait[id]; delete andAralik[id]; res(); }, 2500 + text.length * 130 / rate);
         andWait[id] = () => { clearTimeout(guard); res(); };
-        try { AND.konus(text, BS.store.settings.rate || 0.95, id); } catch (e) { clearTimeout(guard); res(); }
+        if (kelime) andAralik[id] = kelime;
+        try { if (AND.konus2) AND.konus2(text, rate, pitch, id); else AND.konus(text, rate, id); } catch (e) { clearTimeout(guard); res(); }
       });
     }
     if (synth && !trVoice) pickVoice();
@@ -238,20 +252,53 @@ BS.audio = (() => {
       synth.cancel();
       return new Promise(res => {
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'tr-TR'; u.voice = trVoice; u.rate = BS.store.settings.rate || 0.95; u.pitch = 1.05;
-        const guard = setTimeout(res, 1500 + text.length * 110);
+        u.lang = 'tr-TR'; u.voice = trVoice; u.rate = rate; u.pitch = pitch;
+        const guard = setTimeout(res, 1500 + text.length * 120 / rate);
         u.onend = u.onerror = () => { clearTimeout(guard); res(); };
+        if (kelime) u.onboundary = e => { if (e.name === 'word') kelime(e.charIndex); };
         synth.speak(u);
       });
     }
-    const t = await claudeVoice();
-    if (t && my === sayToken) {
-      try { await t.speak(text, { language: 'tr', rate: BS.store.settings.rate || 0.95 }); } catch (e) { /* kullanıcı durdurdu */ }
-      return;
+    return claudeVoice().then(t => {
+      if (!t || my !== sayToken) return;
+      return t.speak(text, { language: 'tr', rate }).catch(() => { });
+    });
+  }
+  /** Metni Türkçe okur; bitince çözülür. Cümle cümle okur; "tırnak içi" sözcükleri ayrı, yavaş ve vurgulu söyler.
+      opt.el: metni BS.yazi.goster ile yazılmış öğe → okunan kelime parlar. opt.tek: bölmeden tek seferde oku. */
+  async function say(text, opt = {}) {
+    const my = ++sayToken;
+    if (!text) return;
+    const el = opt.el && opt.el.dataset && opt.el.dataset.yazi === text ? opt.el : null;
+    const parca = opt.tek || !BS.yazi ? [{ t: String(text).replace(/[*"“”]/g, ''), v: 0 }] : BS.yazi.parcala(text);
+    const hiz = BS.store.settings.rate || 0.95;
+    const spans = el ? [...el.querySelectorAll('[data-w]')] : [];
+    if (el) el.classList.add('okunuyor');
+    let w0 = 0;
+    try {
+      for (let i = 0; i < parca.length; i++) {
+        if (my !== sayToken) return;
+        const p = parca[i], kel = p.t.split(/\s+/).filter(Boolean), metin = kel.join(' ');
+        const benim = spans.slice(w0, w0 + kel.length);
+        w0 += kel.length;
+        if (!metin) continue;
+        const ofs = []; let o = 0; for (const k of kel) { ofs.push(o); o += k.length + 1; }
+        benim.forEach(x => x.classList.add('cumle'));
+        const kelime = benim.length ? ci => { let j = 0; while (j + 1 < ofs.length && ofs[j + 1] <= ci) j++; benim.forEach((x, n) => x.classList.toggle('simdi', n === j)); } : null;
+        if (p.v && i > 0) await wait(160);
+        if (my !== sayToken) return;
+        // vurgulu sözcük: daha yavaş ve biraz daha tiz, öğretmenin üstüne basarak söylemesi gibi
+        await soyle(p.v ? metin.replace(/\s*,\s*/g, ', ') : metin, p.v ? Math.max(0.6, hiz * 0.8) : hiz, p.v ? TON + 0.14 : TON, my, kelime);
+        benim.forEach(x => x.classList.remove('cumle', 'simdi'));
+        if (p.v && i < parca.length - 1) await wait(160);
+      }
+    } finally {
+      if (el) { el.classList.remove('okunuyor'); spans.forEach(x => x.classList.remove('cumle', 'simdi')); }
     }
   }
   function hush() {
     sayToken++;
+    document.querySelectorAll('.yazi .simdi, .yazi .cumle').forEach(x => x.classList.remove('simdi', 'cumle'));
     if (AND) { try { AND.sustur(); } catch (e) { } Object.keys(andWait).forEach(k => window.__ttsBitti(k)); }
     if (synth) synth.cancel(); if (claudeTts) try { claudeTts.stop(); } catch (e) { }
   }

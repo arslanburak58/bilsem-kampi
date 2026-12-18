@@ -1,6 +1,6 @@
 /* sw.js — çevrimdışı önbellek: önce ağ, yoksa önbellek. Sürüm değişince eski önbellek silinir. */
-const V = 'bilsem-kampi-v2';
-const FILES = ['./', './index.html', './css/app.css', './js/core.js', './js/audio.js', './js/app.js',
+const V = 'bilsem-kampi-v3';
+const FILES = ['./', './index.html', './css/app.css', './js/core.js', './js/yazi.js', './js/audio.js', './js/app.js',
   './js/gen/muzik.js', './js/gen/muzik-sinav.js', './js/gen/bireysel.js', './js/gen/gy-sekil.js', './js/gen/gy-uzamsal.js',
   './js/gen/gy-kavram.js', './js/gen/resim.js', './js/gen/resim-algi.js', './js/plan.js', './js/sync.js',
   './fonts/fonts.css', './fonts/Baloo2-latin-wXKrE3kTpo.woff2', './fonts/Baloo2-latin-ext-wXKrE3kTpo.woff2', './fonts/Nunito-latin-XRXV3I6Li0.woff2', './fonts/Nunito-latin-ext-XRXV3I6Li0.woff2', './manifest.webmanifest', './icon.svg', './icon-192.png'];
