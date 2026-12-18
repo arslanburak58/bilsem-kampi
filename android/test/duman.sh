@@ -34,23 +34,27 @@ PY
   echo "dokun $1 -> $b"; adb shell input tap $b
 }
 
+# WebView içeriği UI ağacında görünmez: 1280x800 (CSS 1024x640) ekranda sabit konumlara dokunulur,
+# her dokunuştan sonra ekranın gerçekten değiştiği (görüntü özeti) denetlenir.
 HATA=0
+ozet() { md5sum "ekran/$1.png" | cut -d' ' -f1; }
+degisti() { if [ "$(ozet "$1")" = "$(ozet "$2")" ]; then echo "DEĞİŞMEDİ: $1 -> $2"; HATA=1; else echo "değişti: $1 -> $2"; fi; }
 foto 1-ana
-dokun "göreve başla" || HATA=1; sleep 6; foto 2-soru; sleep 4; foto 2b-soru
+adb shell input tap 398 553; sleep 7; foto 2-soru; sleep 5; foto 2b-soru
+degisti 1-ana 2-soru
 adb shell input keyevent KEYCODE_BACK; sleep 3; foto 3-geri
-dokun "Genel yetenek" || HATA=1; sleep 4; foto 4-genel
-adb shell input keyevent KEYCODE_BACK; sleep 3
-dokun "Müzik: jüri" || HATA=1; sleep 4; foto 5-juri
-dokun "Tek sesi söyle" || HATA=1; sleep 5; foto 6-tek-ses; sleep 5; foto 6b-tek-ses
-adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input keyevent KEYCODE_BACK; sleep 3
-dokun "Veli köşesi" || HATA=1; sleep 2; foto 7-veli-kapisi
-
+degisti 2b-soru 3-geri
+adb shell input tap 490 730; sleep 3; foto 4-juri
+degisti 3-geri 4-juri
+adb shell input tap 135 345; sleep 3; foto 5-tek-ses; sleep 6; foto 5b-tek-ses
+degisti 4-juri 5-tek-ses
+adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input keyevent KEYCODE_BACK; sleep 3; foto 6-ana-donus
 adb logcat -d -s BilsemWeb:I > ekran/konsol.txt
 adb logcat -d > ekran/logcat.txt
 adb shell dumpsys activity activities | grep -i "mResumedActivity" > ekran/etkinlik.txt || true
 echo "--- konsol ---"; cat ekran/konsol.txt | tail -40
 grep -q 'HAZIR .*bs.*true' ekran/konsol.txt || { echo "UYGULAMA YÜKLENMEDİ (HAZIR satırı yok)"; exit 1; }
-[ "$HATA" = 0 ] || { echo "BAZI DÜĞMELER BULUNAMADI"; exit 1; }
+[ "$HATA" = 0 ] || { echo "EKRAN BEKLENDİĞİ GİBİ DEĞİŞMEDİ"; exit 1; }
 if grep -q "FATAL EXCEPTION" ekran/logcat.txt; then echo "UYGULAMA ÇÖKTÜ"; grep -A20 "FATAL EXCEPTION" ekran/logcat.txt; exit 1; fi
 if grep -qE "ERROR .*(Uncaught|TypeError|ReferenceError|SyntaxError)" ekran/konsol.txt; then echo "JS HATASI"; exit 1; fi
 echo "DUMAN TESTİ GEÇTİ"

@@ -3,6 +3,10 @@ name: Yayınla
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'android/test/**'
+      - '.github/workflows/emulator.yml'
+      - 'README.md'
   workflow_dispatch:
 
 permissions:
