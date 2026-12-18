@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Bilsem kampı</title>
+<meta name="claude:search" content="Birinci sınıf öğrencileri için BİLSEM tarzı alıştırma uygulaması: müzik dinleme soruları (A-B-C seçenekli tablet formatı), müzik jüri provası (ses tekrarı, ritim vurma, ezgi tekrarı), genel yetenek şekil, örüntü, uzamsal ve hafıza soruları, resim görsel algı soruları ve kurşun kalem çizim atölyesi. Tablete uygun büyük düğmeler, sesli yönerge, gerçek akışlı deneme sınavları ve veli için ilerleme paneli var.">
+<meta name="theme-color" content="#1e88e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ============ ANA SAYFA ============ -->
+<main id="home" class="view">
+  <header class="hero">
+    <div class="heroText">
+      <h1>Bilsem kampı</h1>
+      <p id="todayLine">Bugün henüz başlamadın.</p>
+      <div class="starbox"><span class="bigstar">★</span><b id="starCount">0</b><span>yıldız</span></div>
+    </div>
+    <svg class="owl" viewBox="0 0 200 200" aria-label="Bilge baykuş">
+      <ellipse cx="100" cy="186" rx="58" ry="9" fill="#0003"/>
+      <path d="M52 70 L60 34 L80 58 Z M148 70 L140 34 L120 58 Z" fill="#8a4b20"/>
+      <ellipse cx="100" cy="112" rx="62" ry="72" fill="#b8642a"/>
+      <ellipse cx="100" cy="132" rx="40" ry="48" fill="#f4c98a"/>
+      <path d="M70 128 q8 6 16 0 M92 146 q8 6 16 0 M114 128 q8 6 16 0 M80 162 q8 6 16 0 M104 162 q8 6 16 0" stroke="#c98a45" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="76" cy="88" r="24" fill="#fff"/><circle cx="124" cy="88" r="24" fill="#fff"/>
+      <circle cx="80" cy="90" r="11" fill="#1d1d1f"/><circle cx="120" cy="90" r="11" fill="#1d1d1f"/>
+      <circle cx="84" cy="86" r="4" fill="#fff"/><circle cx="124" cy="86" r="4" fill="#fff"/>
+      <path d="M92 104 L108 104 L100 118 Z" fill="#ff9f1c"/>
+      <path d="M38 92 Q38 26 100 26 Q162 26 162 92" fill="none" stroke="#ff5a5f" stroke-width="9" stroke-linecap="round"/>
+      <rect x="26" y="80" width="22" height="36" rx="10" fill="#ff5a5f"/><rect x="152" y="80" width="22" height="36" rx="10" fill="#ff5a5f"/>
+      <path d="M40 150 q-14 -30 10 -50 M160 150 q14 -30 -10 -50" stroke="#8a4b20" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <g fill="#1e88e5"><circle cx="172" cy="40" r="6"/><rect x="176" y="14" width="4" height="27"/><path d="M180 14 q10 4 12 14 q-6 -6 -12 -6z"/></g>
+    </svg>
+  </header>
+
+  <section class="band plan" id="planCard">
+    <div class="planHead"><b id="planTitle">Günün görevi</b><span id="planCount" hidden></span></div>
+    <p id="planMsg"></p>
+    <div class="goal"><i id="goalBar"></i></div><small id="goalTxt"></small>
+    <div class="planBtns"><button id="planGo" class="planGo">Bugünkü göreve başla</button><button id="planExtra" class="planExtra" hidden></button></div>
+  </section>
+
+  <section class="band cards">
+    <button class="card c-muzik" data-go="muzik">
+      <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M30 60 V18 L90 8 V50" stroke="currentColor" stroke-width="7" fill="none"/><ellipse cx="22" cy="60" rx="12" ry="9" fill="currentColor"/><ellipse cx="82" cy="50" rx="12" ry="9" fill="currentColor"/></svg>
+      <b>Müzik: dinle ve bul</b><small>A-B-C dinle: aynı ses, aynı akor, farklı ezgi, ritim</small>
+    </button>
+    <button class="card c-juri" data-go="bireysel">
+      <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="48" y="6" width="24" height="42" rx="12" fill="currentColor"/><path d="M36 36 q0 24 24 24 q24 0 24 -24 M60 60 V74 M44 74 H76" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+      <b>Müzik: jüri provası</b><small>Sesi söyle, ritmi vur, ezgiyi tekrarla</small>
+    </button>
+    <button class="card c-genel" data-go="genel">
+      <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="4" fill="currentColor"/><circle cx="66" cy="24" r="14" fill="currentColor"/><path d="M96 10 L112 38 H80 Z" fill="currentColor"/><rect x="10" y="46" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="66" cy="60" r="12" fill="none" stroke="currentColor" stroke-width="5"/><text x="96" y="72" font-size="30" font-weight="800" fill="currentColor" text-anchor="middle">?</text></svg>
+      <b>Genel yetenek</b><small>Şekil, örüntü, hafıza, dikkat</small>
+    </button>
+    <button class="card c-resim" data-go="resim">
+      <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M60 8 C28 8 10 28 10 46 C10 62 24 70 36 66 C46 63 44 54 52 54 C62 54 58 72 76 72 C98 72 110 56 110 40 C110 22 90 8 60 8Z" fill="currentColor"/><circle cx="36" cy="32" r="7" fill="#ffc43d"/><circle cx="60" cy="24" r="7" fill="#2b9348"/><circle cx="84" cy="32" r="7" fill="#1e88e5"/><circle cx="90" cy="52" r="7" fill="#ff5a5f"/></svg>
+      <b>Resim: gör ve çiz</b><small>Görsel algı, renk, çizim görevleri</small>
+    </button>
+  </section>
+
+  <section class="band row2">
+    <button class="wide c-sinav" data-go="sinav-muzik"><b>Müzik deneme sınavı</b><small>30 soru, A-B-C, her ses bir kez</small></button>
+    <button class="wide c-sinav2" data-go="sinav-genel"><b>Genel yetenek denemesi</b><small>40 soru, süreli, kolaydan zora</small></button>
+    <button class="wide c-sinav3" data-go="sinav-resim"><b>Resim algı denemesi</b><small>26 soru, 45 saniye, görsel algı</small></button>
+  </section>
+
+  <section class="band album">
+    <h2>Çıkartma albümü</h2>
+    <p id="nextSticker"></p>
+    <div id="stickers" class="stickers"></div>
+    <button class="veliBtn" data-go="veli">Veli köşesi</button>
+  </section>
+</main>
+
+<!-- ============ ALAN ============ -->
+<main id="area" class="view" hidden>
+  <nav class="top"><button class="home" data-go="home" aria-label="Ana sayfa">⌂</button><div><h2 id="areaTitle"></h2><p id="areaSub"></p></div></nav>
+  <section class="band"><button id="areaExtra" class="mix juri" hidden>Jüri provası: tam tur (resmî sırayla, 21 görev)</button><button id="areaMix" class="mix">Hepsinden karışık 12 soru</button><div id="areaList"></div></section>
+</main>
+
+<!-- ============ SORU ============ -->
+<main id="play" class="view" hidden>
+  <nav class="top playtop">
+    <button id="quit" class="home" aria-label="Bitir">✕</button>
+    <div class="pt"><b id="playTitle"></b><span id="qType"></span></div>
+    <div id="dots" class="dots"></div>
+  </nav>
+  <div id="timer" class="timer"><i></i></div>
+  <div id="late10" class="late10" hidden aria-live="polite">10</div>
+  <section class="qwrap">
+    <div class="qhead">
+      <button id="readAgain" class="say" aria-label="Yönergeyi tekrar oku"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z" fill="currentColor"/></svg></button>
+      <p id="qText"></p>
+      <button id="replay" class="replay" hidden><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" fill="currentColor"/></svg>Tekrar dinle</button>
+    </div>
+    <div id="stem" class="stem"></div>
+    <div id="task" class="task"></div>
+    <div id="opts" class="opts"></div>
+    <div id="fb" class="fb" hidden><div><b id="fbMsg"></b><p id="fbWhy"></p></div><button id="fbNext">Devam ›</button></div>
+  </section>
+</main>
+
+<!-- ============ SONUÇ ============ -->
+<main id="result" class="view" hidden>
+  <section class="band resultBand">
+    <h1 id="resTitle"></h1>
+    <p class="score" id="resScore"></p>
+    <div id="resStars" class="resStars"></div>
+    <div id="resTypes" class="bars"></div>
+    <div class="btnrow"><button id="resAgain">Yeniden</button><button id="resHome">Ana sayfa</button></div>
+  </section>
+  <section class="band" id="review" hidden><h2>Yanlışlara birlikte bakalım</h2><div id="reviewList"></div></section>
+</main>
+
+<!-- ============ VELİ KÖŞESİ ============ -->
+<main id="veli" class="view" hidden>
+  <nav class="top"><button class="home" data-go="home" aria-label="Ana sayfa">⌂</button><div><h2>Veli köşesi</h2><p>İlerleme, ayarlar ve süreç rehberi</p></div></nav>
+  <section class="band">
+    <h3>Son 7 gün</h3>
+    <div id="week" class="week"></div>
+    <p class="small">Sütun yüksekliği soru sayısı, içindeki koyu kısım doğru oranı.</p>
+    <p id="vSum"></p>
+    <h3>Tür tür başarı (en zayıf üstte)</h3>
+    <div id="vTypes" class="scroll"></div>
+    <h3>Deneme sınavları</h3>
+    <ul id="vExams" class="exams"></ul>
+    <h3>Resim galerisi</h3>
+    <div id="vGal" class="gallery"></div>
+  </section>
+  <section class="band settings" id="planForm">
+    <h3>Sınav bilgileri (planı bunlar belirler)</h3>
+    <p id="planNow" class="small"></p>
+    <fieldset class="alanlar"><legend>Aday gösterildiği alanlar (bilmiyorsanız üçü de işaretli kalsın)</legend>
+      <label class="chk"><input id="pA-muzik" type="checkbox"> Müzik</label>
+      <label class="chk"><input id="pA-genel" type="checkbox"> Genel zihinsel yetenek</label>
+      <label class="chk"><input id="pA-resim" type="checkbox"> Resim</label>
+    </fieldset>
+    <label>Tablet sınav tarihi (giriş belgesinde) <input id="pTablet" type="date" min="2026-12-01" max="2027-03-31"></label>
+    <label>Tablet sonucu (5 Mart 2027'de açıklanır) <select id="pSonuc"><option value="bekliyor">Bekleniyor</option><option value="gecti">Geçti: bireysel değerlendirmeye çağrıldı</option><option value="kalmadi">Geçemedi</option></select></label>
+    <label>Bireysel değerlendirme tarihi (6 Nisan'da belge çıkınca) <input id="pBir" type="date" min="2027-03-01" max="2027-07-31"></label>
+    <label>Günlük hedef (soru) <input id="pHedef" type="number" min="5" max="40"></label>
+    <p class="small">Sonuçtan sonra yalnız geçtiği alanları işaretli bırakın. Uygulama tarihlere göre kendi ilerler: sınav yaklaşınca deneme önerir, sınavdan önceki gün yükü azaltır, sınav günü yalnız ısınma yaptırır, tablet geçilince jüri provasına ağırlık verir.</p>
+  </section>
+  <section class="band settings" id="syncBox">
+    <h3>Mac'e gönderim (yalnız size özel)</h3>
+    <p id="syncState" class="small"></p>
+    <div id="syncPair">
+      <p class="small">Mac'te "Tableti eşleştir"i çalıştırın; ekrana bir kare kod gelir. Aşağıdaki düğmeyle okutun ya da kodu yapıştırın.</p>
+      <div class="btnrow"><button id="syncScan" hidden>Kare kodu okut</button></div>
+      <label>Eşleştirme kodu <input id="syncCode" type="password" autocomplete="off" spellcheck="false" placeholder="BK1|... ya da github_pat_..."></label>
+      <div class="btnrow"><button id="syncPaste">Eşleştir</button></div>
+    </div>
+    <div id="syncOn" class="btnrow"><button id="syncNow">Şimdi gönder</button><button id="syncRestore">Depodan geri yükle</button><button id="syncOff" class="danger">Bağlantıyı kaldır</button></div>
+    <p id="syncMsg" class="small" aria-live="polite"></p>
+    <p id="verState" class="small"></p>
+  </section>
+  <section class="band settings">
+    <h3>Ayarlar</h3>
+    <label>Sesli yönerge sesi <select id="setVoice"></select></label>
+    <label>Okuma hızı <input id="setRate" type="range" min="0.7" max="1.2" step="0.05"></label>
+    <label class="chk"><input id="setAuto" type="checkbox"> Yönergeleri otomatik oku</label>
+    <label class="chk"><input id="setTimer" type="checkbox"> Deneme sınavında soru başına süre (gerçek sınavdaki gibi son 10 saniye sayılır)</label>
+    <label>Mola hatırlatma (dakika) <input id="setMin" type="number" min="5" max="60"></label>
+    <div class="btnrow"><button id="testVoice">Sesi dene</button><button id="testSound">Piyanoyu dene</button></div>
+    <p id="micState" class="small"></p>
+    <p id="voiceState" class="small"></p>
+    <button id="resetAll" class="danger">İlerlemeyi sıfırla</button>
+    <div id="resetBox" class="confirm" hidden><p>Bütün yıldızlar, istatistikler ve sınav kayıtları silinecek. Emin misiniz?</p><div class="btnrow"><button id="resetYes" class="danger">Evet, sil</button><button id="resetNo">Vazgeç</button></div></div>
+  </section>
+  <section class="band guide" id="rehber">
+    <!-- REHBER_BASLANGIC -->
+    <h3>Süreç rehberi (2026-2027)</h3>
+    <p class="small">Kaynak: MEB ÖRGM 2026-2027 BİLSEM Tanılama ve Yerleştirme Kılavuzu, MEB duyuruları, uygulayıcı kılavuzları. Resmî olmayan bilgiler ayrıca belirtildi.</p>
+
+    <h4>Şu an neredesiniz?</h4>
+    <p>2026 Kasım'ında bir sınav yapılmadı. "Müzikten seçildi" dediğiniz adım büyük olasılıkla <b>aday gösterme</b>: sınıf öğretmeni 30 Kasım - 4 Aralık arasında gözlem formunu doldurup kızınızı müzik alanında aday gösterdi. Aralık sonundaki sınav <b>tablet ön değerlendirme</b>. Jüri karşısında şarkı söyleme (bireysel değerlendirme) Nisan-Haziran 2027'de, ancak tablet barajını geçerse.</p>
+    <p><b>Yapılacak:</b> e-Okul Veli Bilgilendirme Sistemi'nden <b>sınava giriş belgesini</b> indirin (15 Aralık'tan beri yayında). Belgede tarih, saat, uygulama merkezi ve aday gösterildiği alan(lar) yazar. Bir çocuk en fazla iki alanda aday gösterilebilir; belgede genel zihinsel ya da resim de yazıyorsa o alanların bölümlerine de çalışın.</p>
+    <ol class="steps" id="steps">
+      <li data-a="2026-11-30" data-b="2026-12-04"><b>Aday gösterme</b> · 30 Kas - 4 Ara 2026 · öğretmen gözlem formu</li>
+      <li data-a="2026-12-15" data-b="2026-12-20"><b>Giriş belgeleri e-Okul'da</b> · 15 Ara 2026</li>
+      <li data-a="2026-12-21" data-b="2027-02-26"><b>Tablet ön değerlendirme</b> · 21 Ara 2026 - 26 Şub 2027 · hafta içi 09.00, 10.15, 11.30, 13.30, 14.45 oturumları</li>
+      <li data-a="2027-03-05" data-b="2027-03-15"><b>Sonuçlar</b> · 5 Mar 2027 · itiraz 8-15 Mar</li>
+      <li data-a="2027-04-06" data-b="2027-04-11"><b>Bireysel değerlendirme giriş belgesi</b> · 6 Nis 2027</li>
+      <li data-a="2027-04-12" data-b="2027-06-25"><b>Bireysel değerlendirme</b> · 12 Nis - 25 Haz 2027 · müzik ve resim BİLSEM'de jüri önünde, genel zihinsel RAM'de</li>
+      <li data-a="2027-07-09" data-b="2027-08-27"><b>Sonuç ve kayıt</b> · sonuç 9 Tem, itiraz 12-16 Tem, kayıt 9-27 Ağu 2027</li>
+    </ol>
+
+    <h4>Tablet ön değerlendirme: ne bekleniyor?</h4>
+    <ul>
+      <li><b>Müzik (Müzikal Yatkınlık Testi):</b> Kulaklıkla dinlenir. Önce bir örnek ses, sonra A, B, C diye üç seçenek çalar; çocuk doğru harfe dokunur. Her soru <b>yalnızca bir kez</b> çalar, tekrar dinleme yok. Ölçülen: müzikal işitme (aynı ses, aynı akor, en ince ses), bellek (ardışık sesler, ezgi, ritim eşleme) ve farkındalık (farklı çalınanı bulma). Başta alıştırma soruları var. Uygulamadaki "Müzik: dinle ve bul" ve "Müzik deneme sınavı" bu biçimde.</li>
+      <li><b>Genel zihinsel:</b> Tamamen görsel; okuma yok. Ekranda tek soru, altta seçenekler (ilkokulda 4). Her sorunun kendi süresi var; süre görünmez, son 10 saniyede sağ üstte geri sayım çıkar. Süre dolunca soru boş sayılır ve geçilir, geri dönülemez. Yanlış cevap doğruyu götürmez: boş bırakmaktansa tahmin etmek iyidir.</li>
+      <li><b>Resim (Görsel Algı Testi):</b> Çizim yok. 4 seçenek (2×2), soru başına 45 saniye. Görsel hatırlama, ilişkilendirme, ayırt etme, uzamsal algı ve örüntü soruları.</li>
+      <li><b>Akış:</b> Tanıtım ve 2-3 alıştırma sorusu (doğru-yanlış gösterilir) → öğretmen "başla" deyince "Başlat" → asıl test (doğru-yanlış gösterilmez) → en sonda "Cevapları gönder". Çocuklar en çok iki noktada şaşırıyor: geri bildirim gelmeyince hepsini doğru sandıkları için ve öğretmenden önce Başlat'a bastıkları için. Uygulamadaki deneme sınavları aynı akışı izler.</li>
+      <li><b>Baraj (2025-2026, 1. sınıf, doğru sayısı):</b> müzik 27, resim 28, genel zihinsel 34. Toplam soru sayısı açıklanmıyor; yüzde hesabı yapılamaz. 2025-2026'dan beri üç alanın adayları aynı uygulama merkezlerinde tablete giriyor. Müzik adayının görsel sorulara da cevap verip vermediği resmî olarak açık değil. Bu yüzden uygulama iki türü de çalıştırıyor.</li>
+    </ul>
+
+    <h4>Sınav günü</h4>
+    <ul>
+      <li>Giriş belgesini yanınızda götürün; 15 dakika erken gidin (bireysel değerlendirmede 30 dakika; 15 dakikadan fazla geç kalan alınmaz).</li>
+      <li>Çocuğun üzerinde <b>telefon ya da akıllı saat olmasın</b>: bulunursa testi geçersiz sayılır. Yalnız su götürülebilir. Veliler dışarıda bekler.</li>
+      <li>Kahvaltısını yapmış, uykusunu almış olsun. "Kazanmalısın" değil, "yeni bir oyun oynayacaksın, öğretmeni dinle" deyin.</li>
+      <li>Kulaklık takılı olacak. Evde kulaklıkla birkaç deneme yapın ki yadırgamasın.</li>
+    </ul>
+
+    <h4>Müzik bireysel değerlendirme (Nisan-Haziran 2027)</h4>
+    <p>Kaydedilmiş sesler yaklaşık 1,5 metre uzaktaki hoparlörden çalar. Çocuk "na" ya da "la" ile söyler, ritmi kalemle masaya vurur. Sıra: tek ses (4), aynı anda iki ses, ayrı ayrı söylenir (4), aynı anda üç ses (2), ezgi tekrarı (piyano ve bağlama), ritim tekrarı (2), "Yaşasın Okulumuz" şarkısını verilen sesten iki farklı tonda söyleme, farklı olanı bulma (1-2-3 diye sözlü cevap). 5 kişilik jüri puanlar; baraj 100 üzerinden 70 (2024-2025). Serbest şarkı ya da mülakat yok, yalnız adı sorulur.</p>
+    <p><b>İpuçları:</b> Sesi duyunca önce içinden mırıldansın. İki seste önce kalın olanı söylesin. Ezgiyi yarıda bırakmasın; hatırladığı kadarını sonuna kadar söylesin. "Yaşasın Okulumuz"u farklı seslerden başlatarak çalışın; uygulama yalnızca başlangıç sesini verir, şarkıyı birlikte söyleyin. Jüri provasını kulaklıksız, tablet 1-2 adım uzaktayken yapın. Mikrofon, uygulama bilgisayarınızda ya da tabletinizde güvenli bağlantıyla açıldığında çalışır; Claude içinde açıkken kapalıdır, değerlendirmeyi siz yaparsınız.</p>
+
+    <h4>Resim bireysel değerlendirme (yalnızca resimden aday gösterildiyse)</h4>
+    <p>Kurşun kalem, silgi ve 35×50 cm kâğıt; boya yok. 1-2. sınıflarda iki görev, her biri 40 dakika: okunan hikâyeyi görsel olarak tamamlama ve birbiriyle ilgisiz üç kavramı tek resimde birleştirme. Jüri puanı: kompozisyon 20, oran 20, çizgi 20, perspektif 10, yaratıcılık 30. Bilinen son baraj 80 (2024-2025). Tablette parmakla çizmek kâğıtta kalemle çizmenin yerini tutmaz; haftada bir gerçek kâğıtta 40 dakikalık çalışma yapın.</p>
+
+    <h4>Genel zihinsel bireysel değerlendirme</h4>
+    <p>RAM'de, bir uzmanla birebir, adı açıklanmayan bir test bataryasıyla yapılır (2025'ten beri yerli bilgisayarlı test). Bu aşamaya özel hazırlık önerilmez.</p>
+
+    <h4>Nasıl çalışılmalı?</h4>
+    <ul>
+      <li>Oturum 10-15 dakika, günde toplam ekran süresi bir saati geçmesin. Uygulama ayarlanan sürede mola hatırlatır.</li>
+      <li>Her gün "Günün görevi" yeterli: zorlandığı türleri daha sık getirir. Sınava son iki haftada, haftada 1-2 kez tam deneme yapın.</li>
+      <li>Veli köşesindeki tablo zayıf türleri gösterir. %50 altındaki türleri ayrıca kısa kısa çalışın.</li>
+      <li><b>MEB'in tutumu:</b> MEB kurslara ve hazırlık setlerine karşı; yeteneğin kursla artırılamayacağını söylüyor. Bu uygulamanın amacı soru biçimine ve sınav akışına alışmak, şaşırmamak ve kaygıyı azaltmak. Kendi düzeyinin üstünde bir sonuç "kazandırmaya" çalışmak, çocuğu sonra yetişemeyeceği bir programa sokabilir.</li>
+    </ul>
+
+    <h4>Bu uygulamadaki sorular hakkında</h4>
+    <p>MEB sınav sorularını yayımlamıyor; kılavuz içeriğin paylaşılmasını yasaklıyor. İnternette "çıkmış soru" diye dolaşanlar öğretmen ve yayınevi uyarlamaları. Buradaki sorular bu uyarlamalardaki ve MEB tanıtım videolarındaki biçimlere göre <b>yeniden üretilmiş özgün sorular</b>; her açılışta yenileri üretilir, sınırsızdır.</p>
+
+    <h4>İletişim</h4>
+    <p>MEB Özel Eğitim ve Rehberlik Genel Müdürlüğü: 0312 413 30 49 / 0312 413 30 38 · oer_ozelyetenek@meb.gov.tr. Takvim ve kurallarda son söz il milli eğitim müdürlüğünün duyurularıdır.</p>
+    <!-- REHBER_SON -->
+  </section>
+</main>
+
+<!-- ============ PENCERELER ============ -->
+<div id="gate" class="modal" hidden><div><h3>Veli girişi</h3><p id="gateQ"></p><input id="gateIn" type="number" inputmode="numeric" autocomplete="off"><div class="btnrow"><button id="gateOk">Gir</button><button id="gateNo">Vazgeç</button></div></div></div>
+<div id="info" class="modal" hidden><div><h3 id="infoT"></h3><p id="infoP"></p><div class="btnrow"><button id="infoB"></button></div></div></div>
+<div id="mola" class="modal" hidden><div><h3>Mola zamanı!</h3><p>Çok güzel çalıştın. Biraz su iç, gerin, zıpla. Sonra devam edebiliriz.</p><div class="btnrow"><button id="molaOk">Mola verelim</button><button id="molaGo">Biraz daha</button></div></div></div>
+
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/gen/muzik.js"></script>
+<script src="js/gen/muzik-sinav.js"></script>
+<script src="js/gen/bireysel.js"></script>
+<script src="js/gen/gy-sekil.js"></script>
+<script src="js/gen/gy-uzamsal.js"></script>
+<script src="js/gen/gy-kavram.js"></script>
+<script src="js/gen/resim.js"></script>
+<script src="js/gen/resim-algi.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/app.js"></script>
+<script>
+  if (!window.AndroidApp && 'serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.endsWith('claude.ai') && !location.hostname.endsWith('claudeusercontent.com')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>

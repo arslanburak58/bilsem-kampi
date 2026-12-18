@@ -1,0 +1,15 @@
+# Yalnız uygulama kodu herkese açık depoya gider. Araştırma notları, raporlar, DEVAM.md, imza anahtarı,
+# veli paneli ve çocuğun verileri BURAYA GİRMEZ (izin listesi yaklaşımı).
+/*
+!/.gitignore
+!/README.md
+!/uygulama/
+!/android/
+!/.github/
+/android/imza.p12
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/app/src/main/assets/
+/android/local.properties
+.DS_Store

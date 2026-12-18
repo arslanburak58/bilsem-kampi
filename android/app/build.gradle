@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+def surumKodu = Integer.parseInt(System.getenv('SURUM_KODU') ?: '1')
+
+android {
+    namespace 'app.bilsemkampi.tablet'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.bilsemkampi.tablet'
+        minSdk 24
+        targetSdk 35
+        versionCode surumKodu
+        versionName "1.${surumKodu}"
+    }
+
+    signingConfigs {
+        imza {
+            storeFile file('../imza.p12')
+            storeType 'pkcs12'
+            storePassword System.getenv('IMZA_SIFRE')
+            keyAlias 'bilsem'
+            keyPassword System.getenv('IMZA_SIFRE')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.imza
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
+}
