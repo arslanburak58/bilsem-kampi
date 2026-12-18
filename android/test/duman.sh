@@ -46,7 +46,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 3; foto 3-geri
 degisti 2b-soru 3-geri
 adb shell input tap 490 730; sleep 3; foto 4-juri
 degisti 3-geri 4-juri
-adb shell input tap 135 345; sleep 3; foto 5-tek-ses; sleep 6; foto 5b-tek-ses
+adb shell input tap 190 430; sleep 3; foto 5-tek-ses; sleep 6; foto 5b-tek-ses
 degisti 4-juri 5-tek-ses
 adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input keyevent KEYCODE_BACK; sleep 3; foto 6-ana-donus
 adb logcat -d -s BilsemWeb:I > ekran/konsol.txt

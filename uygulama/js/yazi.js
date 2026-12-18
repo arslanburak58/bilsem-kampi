@@ -15,7 +15,7 @@ BS.yazi = (() => {
 
   // Yönerge resimleri: metinde geçen fiile göre
   const IKON = [
-    [/(?<!\p{L})(dinle|duyacaks|dinleyeceks|duy(?!\p{L})|duyduğ)/iu, '👂', 'dinle'],
+    [/(?<!\p{L})(dinle|duyacaks|dinleyeceks|duy(?!\p{L})|duyduğ|çal(acak|ınacak|ar|dı|ındı|an|ınan)(?!\p{L}))/iu, '👂', 'dinle'],
     [/söyle|şarkı/iu, '🎤', 'söyle'],
     [/(?<!\p{L})(vur|alkış|davul)/iu, '🥁', 'vur'],
     [/(?<!\p{L})(çiz|boya)|resmini/iu, '✏️', 'çiz'],
