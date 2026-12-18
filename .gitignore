@@ -6,6 +6,7 @@
 !/uygulama/
 !/android/
 !/.github/
+!/araclar/
 /android/imza.p12
 /android/.gradle/
 /android/build/
@@ -13,3 +14,5 @@
 /android/app/src/main/assets/
 /android/local.properties
 .DS_Store
+/araclar/*.log
+/araclar/__pycache__/

@@ -152,7 +152,16 @@ BS.audio = (() => {
   /** cb(midiFloat|null, rms) her karede çağrılır */
   async function micStart(cb) {
     const c = ensure();
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    if (c.state === 'suspended') { try { await c.resume(); } catch (e) { } }
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    } catch (e) {
+      console.log('MIK hata ' + (e && e.name)); // Android konsolu ve duman testi bu satırı okur
+      if (/NotAllowed|Security|PermissionDenied/.test(e && e.name)) throw e;
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true }); // bazı cihazlar ayrıntılı kısıtı kabul etmez
+    }
+    console.log('MIK ok');
     const src = c.createMediaStreamSource(stream), an = c.createAnalyser();
     an.fftSize = 2048; src.connect(an);
     const buf = new Float32Array(an.fftSize);
@@ -233,6 +242,125 @@ BS.audio = (() => {
     try { claudeTts = window.claude?.use ? await Promise.race([window.claude.use('tts'), new Promise(r => setTimeout(() => r(null), 4000))]) : null; } catch (e) { claudeTts = null; }
     return claudeTts;
   }
+  /* ---------- Kayıtlı doğal ses ----------
+     Sık duyulan yönergeler önceden doğal sesle kaydedildi (araclar/ses_uret.py, Gemini TTS) ve uygulamayla gelir:
+     ses/dizin.json → {metin: [dosya, süre_ms, [[sessizlik_bas, son], ...]]}. Kaydı olmayan metin cihaz sesiyle okunur. */
+  let dizin = null, dizinP = null, kaynak = null;
+  const tampon = new Map();
+  function sesDizini() {
+    if (!dizinP) dizinP = fetch('ses/dizin.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(d => (dizin = d || {}));
+    return dizinP;
+  }
+  sesDizini();
+  const kayitAcik = () => BS.store.settings.kayitliSes !== false;
+  const kayitVar = t => !!(dizin && kayitAcik() && Object.prototype.hasOwnProperty.call(dizin, String(t)));
+  async function kayitTampon(ad) {
+    if (tampon.has(ad)) { const b = tampon.get(ad); tampon.delete(ad); tampon.set(ad, b); return b; }
+    const r = await fetch('ses/' + ad + '.ogg');
+    if (!r.ok) throw new Error('kayıt yok');
+    const c = ensure(); if (!c) throw new Error('ses yok');
+    const buf = await c.decodeAudioData(await r.arrayBuffer());
+    tampon.set(ad, buf); if (tampon.size > 40) tampon.delete(tampon.keys().next().value);
+    return buf;
+  }
+  /** Kelimelerin kayıttaki başlama anları (ms). Önce harf sayısıyla orantılı kaba tahmin (duraklamalar atlanarak),
+      sonra cümle/virgül sınırları kayıttaki duraklamalara eşlenir (dinamik programlama), aradakiler orantılı dağıtılır. */
+  function kelimeZamani(parca, sure, sess) {
+    const kel = [];
+    parca.forEach((p, i) => p.t.split(/\s+/).filter(Boolean).forEach(k => kel.push({ k, i, v: p.v })));
+    const N = kel.length;
+    const ag = kel.map(x => (x.k.replace(/[^\p{L}\p{N}]/gu, '').length + 1.5) * (x.v ? 1.6 : 1));
+    const S = (sess || []).filter(([a, b]) => b > a && a > 0 && b < sure).sort((x, y) => x[0] - y[0]);
+    for (let n = S.length - 1; n > 0; n--) if (S[n][0] <= S[n - 1][1] + 40) { S[n - 1] = [S[n - 1][0], Math.max(S[n - 1][1], S[n][1])]; S.splice(n, 1); }
+    // konuşma zamanı: duraklamalar çıkarılmış süre
+    const konus = sure - S.reduce((t, [a, b]) => t + b - a, 0) || sure;
+    const top = ag.reduce((a, b) => a + b, 0) || 1;
+    const tahmin = []; let birik = 0;
+    for (const a of ag) { tahmin.push(birik / top * konus); birik += a; }
+    let once = 0; const sKonus = S.map(([a, b], n) => { const v = a - once; once += b - a; return v; });
+    // sınır: önceki kelime noktalamayla bitiyor ya da parça (cümle/vurgu) değişiyor
+    const B = [];
+    for (let j = 1; j < N; j++) {
+      const son = kel[j - 1].k;
+      if (/[.!?…;:]["”]?$/.test(son)) B.push([j, 450]); else if (/,["”]?$/.test(son) || kel[j - 1].i !== kel[j].i) B.push([j, 160]);
+    }
+    const SK = 260; // eşlenmeyen duraklama cezası (nefes vb.)
+    const dp = Array.from({ length: B.length + 1 }, () => new Array(S.length + 1).fill(Infinity)), yol = dp.map(r => r.map(() => 0));
+    dp[0][0] = 0;
+    for (let x = 0; x <= B.length; x++) for (let y = 0; y <= S.length; y++) {
+      if (x && dp[x - 1][y] + B[x - 1][1] < dp[x][y]) { dp[x][y] = dp[x - 1][y] + B[x - 1][1]; yol[x][y] = 1; }
+      if (y && dp[x][y - 1] + SK < dp[x][y]) { dp[x][y] = dp[x][y - 1] + SK; yol[x][y] = 2; }
+      if (x && y) { const c = dp[x - 1][y - 1] + Math.abs(tahmin[B[x - 1][0]] - sKonus[y - 1]); if (c < dp[x][y]) { dp[x][y] = c; yol[x][y] = 3; } }
+    }
+    const capa = []; // [kelime, duraklama]
+    for (let x = B.length, y = S.length; x || y;) { const w = yol[x][y]; if (w === 3) { capa.unshift([B[x - 1][0], S[y - 1]]); x--; y--; } else if (w === 1) x--; else y--; }
+    const bas = new Array(N);
+    // [j1, j2) kelimelerini [t1, t2] aralığına, içindeki eşlenmemiş duraklamaları atlayarak dağıt
+    const yerlestir = (j1, j2, t1, t2) => {
+      const ic = S.filter(([a, b]) => a > t1 && b < t2), ara = []; let t = t1;
+      for (const [a, b] of ic) { ara.push([t, a]); t = b; }
+      ara.push([t, t2]);
+      const uz = ara.reduce((u, [a, b]) => u + b - a, 0) || 1, tp = ag.slice(j1, j2).reduce((a, b) => a + b, 0) || 1;
+      let c = 0;
+      for (let j = j1; j < j2; j++) {
+        let k = c / tp * uz; bas[j] = t2;
+        for (const [a, b] of ara) { if (k < b - a) { bas[j] = a + k; break; } k -= b - a; }
+        c += ag[j];
+      }
+    };
+    let j0 = 0, t0 = 0;
+    for (const [j, [a, b]] of capa) { yerlestir(j0, j, t0, a); j0 = j; t0 = b; }
+    yerlestir(j0, N, t0, sure);
+    return { bas, par: kel.map(x => x.i) };
+  }
+  /** Kaydı çalar, okunan kelimeyi parlatır. Kayıt açılamazsa false döner (cihaz sesine geçilir). */
+  async function kayitCal(rec, my, el, parca) {
+    const [ad, sure, sess] = rec;
+    let buf;
+    try { buf = await kayitTampon(ad); } catch (e) { return false; }
+    if (my !== sayToken) return true;
+    const c = ensure();
+    if (c.state === 'suspended') { try { await c.resume(); } catch (e) { } }
+    const src = c.createBufferSource(), g = c.createGain();
+    src.buffer = buf; g.gain.value = 1; src.connect(g); g.connect(c.destination);
+    const spans = el ? [...el.querySelectorAll('[data-w]')] : [];
+    const z = spans.length ? kelimeZamani(parca, sure, sess) : null;
+    const t0 = c.currentTime + 0.03;
+    src.start(t0); kaynak = src;
+    return new Promise(res => {
+      let bitti = false, raf = 0, once = -2;
+      const son = () => {
+        if (bitti) return; bitti = true; cancelAnimationFrame(raf); clearTimeout(guard);
+        spans.forEach(x => x.classList.remove('cumle', 'simdi'));
+        if (kaynak === src) kaynak = null;
+        res(true);
+      };
+      const guard = setTimeout(() => { try { src.stop(); } catch (e) { } son(); }, sure + 2000);
+      src.onended = son;
+      const adim = () => {
+        if (bitti) return;
+        if (my !== sayToken) { try { src.stop(); } catch (e) { } return son(); }
+        if (z) {
+          const ms = (c.currentTime - t0) * 1000;
+          let j = -1; while (j + 1 < z.bas.length && z.bas[j + 1] <= ms) j++;
+          if (j !== once) { once = j; spans.forEach((x, n) => { x.classList.toggle('simdi', n === j); x.classList.toggle('cumle', j >= 0 && z.par[n] === z.par[j]); }); }
+        }
+        raf = requestAnimationFrame(adim);
+      };
+      raf = requestAnimationFrame(adim);
+    });
+  }
+
+  /** Kendi kendine sınama (emülatör testi): kayıt dizini yüklü mü, ilk kayıt çözülebiliyor mu? */
+  async function kayitSina() {
+    try {
+      const d = await sesDizini(), k = Object.keys(d);
+      if (!k.length) return 'yok';
+      const b = await kayitTampon(d[k[0]][0]);
+      return `ok n=${k.length} ms=${Math.round(b.duration * 1000)}`;
+    } catch (e) { return 'hata ' + (e && e.message); }
+  }
+
   let sayToken = 0;
   const TON = 1.08; // biraz sıcak, çocukla konuşur gibi
   /** Tek parçayı seçili motorla okur. kelime(ci): o an okunan kelimenin karakter konumu */
@@ -271,6 +399,14 @@ BS.audio = (() => {
     if (!text) return;
     const el = opt.el && opt.el.dataset && opt.el.dataset.yazi === text ? opt.el : null;
     const parca = opt.tek || !BS.yazi ? [{ t: String(text).replace(/[*"“”]/g, ''), v: 0 }] : BS.yazi.parcala(text);
+    if (!dizin && kayitAcik()) await Promise.race([sesDizini(), new Promise(r => setTimeout(r, 1500))]);
+    if (my !== sayToken) return;
+    const rec = kayitVar(text) ? dizin[String(text)] : null;
+    if (rec) {
+      if (el) el.classList.add('okunuyor');
+      try { if (await kayitCal(rec, my, el, parca)) return; } finally { if (el) el.classList.remove('okunuyor'); }
+      if (my !== sayToken) return;
+    }
     const hiz = BS.store.settings.rate || 0.95;
     const spans = el ? [...el.querySelectorAll('[data-w]')] : [];
     if (el) el.classList.add('okunuyor');
@@ -298,11 +434,12 @@ BS.audio = (() => {
   }
   function hush() {
     sayToken++;
+    if (kaynak) { try { kaynak.stop(); } catch (e) { } kaynak = null; }
     document.querySelectorAll('.yazi .simdi, .yazi .cumle').forEach(x => x.classList.remove('simdi', 'cumle'));
     if (AND) { try { AND.sustur(); } catch (e) { } Object.keys(andWait).forEach(k => window.__ttsBitti(k)); }
     if (synth) synth.cancel(); if (claudeTts) try { claudeTts.stop(); } catch (e) { }
   }
-  const hasVoice = () => andReady() || !!(synth && voices().length) || !!claudeTts;
+  const hasVoice = () => !!(dizin && Object.keys(dizin).length) || andReady() || !!(synth && voices().length) || !!claudeTts;
 
-  return { ensure, stop, note, hit, play, melody, rhythm, wait, hz, name, NOTA, micAvailable, micStart, micStop, say, hush, voices, pickVoice, hasVoice, claudeVoice };
+  return { ensure, stop, note, hit, play, melody, rhythm, wait, hz, name, NOTA, micAvailable, micStart, micStop, say, hush, kayitVar, sesDizini, kelimeZamani, kayitSina, voices, pickVoice, hasVoice, claudeVoice };
 })();

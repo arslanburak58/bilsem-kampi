@@ -313,22 +313,22 @@
       const p = R.int(0, k - 1), it = seq[p];
       const pool = [...seq.filter((_, j) => j !== p), ...mix(it), ...mix(seq[(p + 1) % k])];
       q = fin(R, it, pool, ikey, cardItem, {
-        say: `${ORD[p][0].toUpperCase() + ORD[p].slice(1)} kutuda ne vardı?`, stem: boxRow(null, k, 'kutu', p),
-        explain: `${ORD[p][0].toUpperCase() + ORD[p].slice(1)} kutuda ${RENK_ADI[it.c]} ${SEKIL_ADI[it.t]} vardı.`
+        say: `${ORD[p][0].toLocaleUpperCase('tr') + ORD[p].slice(1)} kutuda ne vardı?`, stem: boxRow(null, k, 'kutu', p),
+        explain: `${ORD[p][0].toLocaleUpperCase('tr') + ORD[p].slice(1)} kutuda ${RENK_ADI[it.c]} ${SEKIL_ADI[it.t]} vardı.`
       });
     } else if (kind === 'renk') {
       const p = R.int(0, k - 1), it = seq[p];
       const pool = [...seq.filter((_, j) => j !== p), ...unusedT.map(t => ({ t, c: 'gri' }))];
       q = fin(R, it, pool, a => a.t, a => BS.one({ t: a.t, f: 'bos' }), {
-        say: `${RENK_ADI[it.c][0].toUpperCase() + RENK_ADI[it.c].slice(1)} olan hangi şekildi?`, stem: swatch(it.c),
-        explain: `${RENK_ADI[it.c][0].toUpperCase() + RENK_ADI[it.c].slice(1)} renkli olan ${SEKIL_ADI[it.t]} idi.`
+        say: `${RENK_ADI[it.c][0].toLocaleUpperCase('tr') + RENK_ADI[it.c].slice(1)} olan hangi şekildi?`, stem: swatch(it.c),
+        explain: `${RENK_ADI[it.c][0].toLocaleUpperCase('tr') + RENK_ADI[it.c].slice(1)} renkli olan ${SEKIL_ADI[it.t]} idi.`
       });
     } else { // sonra
       const p = R.int(0, k - 2), it = seq[p], nx = seq[p + 1];
       const pool = [...seq.filter((_, j) => j !== p + 1), ...mix(nx), ...mix(it)];
       q = fin(R, nx, pool, ikey, cardItem, {
-        say: `${RENK_ADI[it.c][0].toUpperCase() + RENK_ADI[it.c].slice(1)} şekilden hemen sonra hangisi vardı?`, stem: swatch(it.c),
-        explain: `${RENK_ADI[it.c][0].toUpperCase() + RENK_ADI[it.c].slice(1)} ${SEKIL_ADI[it.t]}den hemen sonra ${RENK_ADI[nx.c]} ${SEKIL_ADI[nx.t]} geliyordu.`
+        say: `${RENK_ADI[it.c][0].toLocaleUpperCase('tr') + RENK_ADI[it.c].slice(1)} şekilden hemen sonra hangisi vardı?`, stem: swatch(it.c),
+        explain: `${RENK_ADI[it.c][0].toLocaleUpperCase('tr') + RENK_ADI[it.c].slice(1)} ${SEKIL_ADI[it.t]}den hemen sonra ${RENK_ADI[nx.c]} ${SEKIL_ADI[nx.t]} geliyordu.`
       });
     }
     if (q) q.memory = memory;

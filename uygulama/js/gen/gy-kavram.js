@@ -208,7 +208,7 @@
         const stem = rowHtml([pic(A1, 60), arrow, pic(B1, 60), sep, pic(C, 60), arrow, pic('❓', 60)], 60, 8);
         return { say: 'Birinci resim ikinciyle nasıl ilgiliyse, üçüncü resim de hangisiyle öyle ilgilidir?', text: 'İlk çiftteki ilgi neyse, ikinci çiftte de o olsun.',
           stem, options: ch.items.map(e => pic(e, 60)), answer: ch.answer, cols: 4, time: 25,
-          explain: `${p1.na[0].toUpperCase() + p1.na.slice(1)} ile ${p1.nb} arasında bir ilgi var: ${REL[rk].ad}. Aynı ilgi ${p2.na} ile ${p2.nb} arasında da var.` };
+          explain: `${p1.na[0].toLocaleUpperCase('tr') + p1.na.slice(1)} ile ${p1.nb} arasında bir ilgi var: ${REL[rk].ad}. Aynı ilgi ${p2.na} ile ${p2.nb} arasında da var.` };
       });
     }
   });

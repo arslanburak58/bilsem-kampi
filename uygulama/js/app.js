@@ -195,15 +195,24 @@
     feedback(ok, q.explain);
   }
   const SORU = { anahtar: true, ikon: true };
+  let fbSoz = 0;
   function feedback(ok, explain) {
     const fb = $('#fb');
     fb.hidden = false; fb.className = 'fb ' + (ok ? 'good' : 'bad');
     const praise = ['Harika!', 'Süpersin!', 'Aferin!', 'Çok güzel!', 'Bravo!', 'Doğru!'];
-    BS.yazi.goster($('#fbMsg'), ok ? ses.R.pick(praise) : 'Olsun, birlikte bakalım.');
+    const msg = ok ? ses.R.pick(praise) : 'Olsun, birlikte bakalım.';
+    BS.yazi.goster($('#fbMsg'), msg);
     const task = cur && cur.q && cur.q.kind === 'task';
     BS.yazi.goster($('#fbWhy'), (!ok || task) && explain ? explain : '');
     if (ok) A.melody([72, 76, 79], 0.09, { tim: 'ksilofon', vol: 0.6 }); else A.melody([60, 58], 0.16, { tim: 'ksilofon', vol: 0.4 });
-    if (!ok && explain && S.settings.autoRead) setTimeout(() => A.say(explain, { el: $('#fbWhy') }), 450);
+    if (S.settings.autoRead) {
+      const q0 = cur && cur.q, benim = ++fbSoz;
+      setTimeout(async () => {
+        if (benim !== fbSoz || !cur || cur.q !== q0 || $('#fb').hidden) return;
+        await A.say(msg, { el: $('#fbMsg') });
+        if (!ok && explain && benim === fbSoz && cur && cur.q === q0 && !$('#fb').hidden) A.say(explain, { el: $('#fbWhy') });
+      }, ok ? 250 : 450);
+    }
     if (ok && !task) setTimeout(() => { if (ses && cur.answered && !$('#play').hidden && $('#fb').classList.contains('good')) advance(); }, 1300);
   }
   const advance = () => { if (!cur.warm) ses.i++; next(); };
@@ -225,8 +234,9 @@
         cur.answered = true;
         const ok = !!res.ok;
         BS.record(cur.id, ok, Date.now() - cur.t, cur.g.levels);
-        ses.log.push({ id: cur.id, ok, k: -1, q, lvl: cur.lvl, note: res.note });
-        BS.sync.cevap({ id: cur.id, ok, lvl: cur.lvl, ms: Date.now() - cur.t, note: res.note });
+        const not = res.veli ? `${res.note || ''} [${res.veli}]` : res.note; // veli ayrıntısı yalnız kayda ve Mac paneline
+        ses.log.push({ id: cur.id, ok, k: -1, q, lvl: cur.lvl, note: not });
+        BS.sync.cevap({ id: cur.id, ok, lvl: cur.lvl, ms: Date.now() - cur.t, note: not });
         if (ok) { ses.ok++; S.stars++; BS.save(); }
         feedback(ok, res.note || q.explain);
       }
@@ -339,7 +349,7 @@
     // Ayarlar
     const vs = A.voices();
     $('#setVoice').innerHTML = vs.length ? vs.map(v => `<option value="${esc(v.name)}" ${v.name === S.settings.voice ? 'selected' : ''}>${esc(v.label || v.name)}</option>`).join('') : '<option value="">Türkçe ses bulunamadı</option>';
-    $('#setRate').value = S.settings.rate; $('#setAuto').checked = S.settings.autoRead; $('#setTimer').checked = S.settings.timer;
+    $('#setKayit').checked = S.settings.kayitliSes !== false; $('#setRate').value = S.settings.rate; $('#setAuto').checked = S.settings.autoRead; $('#setTimer').checked = S.settings.timer;
     $('#setMin').value = S.settings.sessionMin;
     BS.plan.veliForm(); BS.sync.render();
     const andV = window.AndroidApp && window.AndroidApp.sesDurumu ? window.AndroidApp.sesDurumu() : '';
@@ -349,6 +359,7 @@
     view('veli');
   }
   $('#setVoice').onchange = e => { S.settings.voice = e.target.value; A.pickVoice(); BS.save(); };
+  $('#setKayit').onchange = e => { S.settings.kayitliSes = e.target.checked; BS.save(); };
   $('#setRate').oninput = e => { S.settings.rate = +e.target.value; BS.save(); };
   $('#setAuto').onchange = e => { S.settings.autoRead = e.target.checked; BS.save(); };
   $('#setTimer').onchange = e => { S.settings.timer = e.target.checked; BS.save(); };

@@ -91,6 +91,8 @@ public class AnaEkran extends Activity {
             public void onPageFinished(WebView v, String adres) {
                 v.evaluateJavascript("JSON.stringify({bs: !!(window.BS && BS.app && BS.yazi), tur: window.BS && BS.reg ? Object.keys(BS.reg).length : 0, ses: AndroidApp.sesDurumu()})",
                         deger -> Log.i(TAG, "HAZIR " + deger));
+                // Kayıtlı doğal ses bu cihazda çözülebiliyor mu (Ogg Opus)? Sonuç konsola: "KAYIT ok n=…"
+                v.evaluateJavascript("window.BS && BS.audio && BS.audio.kayitSina && BS.audio.kayitSina().then(r => console.log('KAYIT ' + r))", null);
             }
 
             @Override
@@ -246,6 +248,16 @@ public class AnaEkran extends Activity {
             runOnUiThread(() -> {
                 try { startActivity(new Intent("com.android.settings.TTS_SETTINGS")); }
                 catch (ActivityNotFoundException e) { Log.w(TAG, "TTS ayarı yok", e); }
+            });
+        }
+
+        /** Uygulamanın Android ayar sayfası (İzinler → Mikrofon); izin "bir daha sorma" ile reddedildiyse tek yol budur */
+        @JavascriptInterface public void uygulamaAyarlari() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", getPackageName(), null)));
+                } catch (ActivityNotFoundException e) { Log.w(TAG, "uygulama ayarı açılamadı", e); }
             });
         }
 

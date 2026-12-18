@@ -1,0 +1,2806 @@
+[
+[
+"ince",
+3000000
+],
+[
+"kalın",
+3000000
+],
+[
+"na",
+1001200
+],
+[
+"Harika!",
+1000000
+],
+[
+"Süpersin!",
+1000000
+],
+[
+"Aferin!",
+1000000
+],
+[
+"Çok güzel!",
+1000000
+],
+[
+"Bravo!",
+1000000
+],
+[
+"Doğru!",
+1000000
+],
+[
+"Olsun, birlikte bakalım.",
+1000000
+],
+[
+"A",
+1000000
+],
+[
+"B",
+1000000
+],
+[
+"C",
+1000000
+],
+[
+"Örnek",
+1000000
+],
+[
+"Şimdi asıl sınav başlıyor. Artık doğru ya da yanlış gösterilmeyecek. Gerçek sınavda öğretmenin \"başla\" demesini bekle, sonra Başlat'a dokun.",
+1000000
+],
+[
+"Gerçek sınavda en sonda \"Cevapları gönder\" düğmesine dokunursun. Şimdi de dokun.",
+1000000
+],
+[
+"Bu alanın deneme sınavı için soru türleri henüz eklenmedi.",
+1000000
+],
+[
+"Merhaba! Ben Bilge. Bir ses duyacaksın. Sonra o sesi \"na\" diye söyle. Hadi başlayalım!",
+1000000
+],
+[
+"Çok çalıştın! Biraz mola verelim mi? Su içip biraz hareket edebilirsin.",
+1000000
+],
+[
+"Süre doldu. Resmini bitirebilirsin.",
+1000000
+],
+[
+"Sesini duyamadım. Biraz daha yüksek sesle, tableti yakına alarak dene.",
+1000000
+],
+[
+"Biraz daha \"ince\" söyle. Bir daha dinle.",
+1000000
+],
+[
+"Biraz daha \"kalın\" söyle. Bir daha dinle.",
+1000000
+],
+[
+"Çok yaklaştın! Biraz daha \"ince\" söyle. Bir daha dinle.",
+1000000
+],
+[
+"Çok yaklaştın! Biraz daha \"kalın\" söyle. Bir daha dinle.",
+1000000
+],
+[
+"Biraz daha \"ince\" başla. Sesi bir daha dinle.",
+1000000
+],
+[
+"Biraz daha \"kalın\" başla. Sesi bir daha dinle.",
+1000000
+],
+[
+"\"Kalın\" sesi bulamadın. Bir daha dinle.",
+1000000
+],
+[
+"\"İnce\" sesi bulamadın. Bir daha dinle.",
+1000000
+],
+[
+"\"Ortadaki\" sesi bulamadın. Bir daha dinle.",
+1000000
+],
+[
+"Sesleri tam bulamadın. Bir daha dinle.",
+1000000
+],
+[
+"Ezginin bazı seslerini bulamadın. Bir daha dinle.",
+1000000
+],
+[
+"Bulamadığın ses bu. İyi dinle.",
+1000000
+],
+[
+"Bu sefer tam bulamadık. Doğru ses klavyede sarı renkte.",
+1000000
+],
+[
+"Bu sefer tam bulamadık. Doğru sesler klavyede sarı renkte.",
+1000000
+],
+[
+"Şarkıya doğru sesten başladın!",
+1000000
+],
+[
+"Tam isabet! Sesi doğru söyledin.",
+1000000
+],
+[
+"Şimdi buldun! Tam isabet.",
+1000000
+],
+[
+"başla",
+1000000
+],
+[
+"Cevapları gönder",
+1000000
+],
+[
+"Kalın",
+1000000
+],
+[
+"İnce",
+1000000
+],
+[
+"Ortadaki",
+1000000
+],
+[
+"İki ses dinleyeceksin. Bu iki ses aynı mı, farklı mı?",
+1200
+],
+[
+"İki ezgi dinleyeceksin. Bu iki ezgi aynı mı, farklı mı?",
+1200
+],
+[
+"İki ritim dinleyeceksin. Bu iki ritim aynı mı, farklı mı?",
+1200
+],
+[
+"Bir ezgi dinle. Bu ezgi hangi resme benziyor?",
+1200
+],
+[
+"Sesleri dikkatle say. Kaç ses duydun?",
+1200
+],
+[
+"Bazen bir ses, bazen birkaç ses aynı anda çalar. Şimdi aynı anda kaç ses çaldı?",
+1200
+],
+[
+"İki ezgi dinle. İkinci ezgide bir ses değişti. Kaçıncı ses değişti?",
+1200
+],
+[
+"Bir ritim dinle. Uzun çubuk uzun vuruş, kısa çubuk kısa vuruş demek. Duyduğun ritim hangisi?",
+1200
+],
+[
+"Vuruşları sayıp uzun ve kısa olanları sırayla eşleştirdik.",
+1200
+],
+[
+"Bir ezgi dinle. Yukarıdaki nokta ince ses, aşağıdaki nokta kalın ses. Duyduğun ezgi hangisi?",
+1200
+],
+[
+"Seslerin inceleşip kalınlaştığı yerleri çizgiyle takip ettik.",
+1200
+],
+[
+"Aynı ezgiyi iki kez dinleyeceksin. İkisini aynı çalgı mı çaldı, farklı çalgılar mı?",
+1200
+],
+[
+"Önce örnek sesi dinle. Sonra A, B ve C şıklarını dinle. Örnek sesin aynısı hangisi?",
+1200
+],
+[
+"A, B ve C şıklarını dinle. İki ses aynı, biri farklı. Farklı olan hangisi?",
+1200
+],
+[
+"Örnekte iki ses aynı anda çalacak. Aynısı hangi şıkta?",
+1200
+],
+[
+"Örnekte iki ses aynı anda çalacak. Şıklarda sesler tek tek çalacak. Örnekteki iki ses hangi şıkta tek tek çalıyor?",
+1200
+],
+[
+"Örnekte üç ses aynı anda çalacak. Aynısı hangi şıkta?",
+1200
+],
+[
+"A, B ve C şıklarında üçer ses birlikte çalacak. Biri diğerlerinden farklı. Hangisi?",
+1200
+],
+[
+"Örnek ezgiyi dinle. Sonra şıkları dinle. Örnek ezginin aynısı hangisi?",
+1200
+],
+[
+"Örnek ritmi dinle. Sonra şıkları dinle. Örnek ritmin aynısı hangisi?",
+1200
+],
+[
+"Aynı ezgi üç kez çalacak. Biri diğerlerinden farklı çalınacak. Farklı olan hangisi?",
+1200
+],
+[
+"A, B ve C şıklarında birer ritim var. İkisi aynı, biri farklı. Farklı olan hangisi?",
+1200
+],
+[
+"Örnek ezgiyi dinle. Hangi şıkta ezgi tıpkı örnekteki gibi çalınıyor?",
+1200
+],
+[
+"Bir ses duyacaksın. Sonra o sesi \"na\" diye söyle.",
+1200
+],
+[
+"Sesi dinlerken içinden mırıldanmak, sonra rahatça söylemek işe yarar.",
+1200
+],
+[
+"İki ses aynı anda çalacak. Sonra o iki sesi tek tek söyle. Önce kalın olanı, sonra ince olanı.",
+1200
+],
+[
+"Önce kalın sesi bul, sonra inceye çık.",
+1200
+],
+[
+"Üç ses aynı anda çalacak. Sonra o üç sesi tek tek söyle. Kalından inceye doğru.",
+1200
+],
+[
+"Ortadaki sesi atlamamaya dikkat et.",
+1200
+],
+[
+"Ezgiyi yarıda bırakma; hatırladığın kadarını sonuna kadar söyle.",
+1200
+],
+[
+"Bir ritim dinleyeceksin. Sonra aynı ritmi turuncu davula vur. Jüride bunu kalemle masaya vuracaksın.",
+1200
+],
+[
+"Vuruşları say ve uzun-kısa sırasını aklında tut.",
+1200
+],
+[
+"Sana bir ses vereceğim. \"Yaşasın Okulumuz\" şarkısını bu sesten başlayarak söyle.",
+1200
+],
+[
+"Jüri şarkıyı iki farklı sesten başlatmanı ister. Önemli olan başlangıç sesini yakalamak ve şarkı boyunca sesi kaydırmamak.",
+1200
+],
+[
+"Basamakları çıkıp ineceğiz. Önce dinle, sonra \"la la\" diye sen söyle.",
+1200
+],
+[
+"Isınma sesini açar; jüriden önce yapmak iyi gelir.",
+1200
+],
+[
+"Soru işaretli kareye hangisi gelmeli?",
+1200
+],
+[
+"Sırada hangisi gelmeli?",
+1200
+],
+[
+"Birinci şekil nasıl değiştiyse, üçüncü şekil de öyle değişmeli. Soru işaretine hangisi gelir?",
+1200
+],
+[
+"Hangisi diğerlerinden farklı?",
+1200
+],
+[
+"Yukarıdaki resmin tıpatıp aynısı hangisi?",
+1200
+],
+[
+"Her parçanın şekline, rengine ve yerine tek tek bakarak karşılaştırıyoruz.",
+1200
+],
+[
+"Kırmızı çizgi bir ayna. Resmin diğer yarısı nasıl boyanmalı?",
+1200
+],
+[
+"Bu şeklin gölgesi hangisi?",
+1200
+],
+[
+"Soru işaretli boşluğa hangi parça tam oturur?",
+1200
+],
+[
+"Bu yığında kaç küp var?",
+1200
+],
+[
+"Kâğıt katlanıp delindi. Kâğıdı açınca delikler nerede olur?",
+1200
+],
+[
+"Bu resimlere iyi bak!",
+1200
+],
+[
+"Hangi sıra gösterilmişti?",
+1200
+],
+[
+"Soldan sağa her şekle bak: önce hangisi, sonra hangisi geliyordu, renkleri neydi? Doğru sıra bu.",
+1200
+],
+[
+"Şekillerin sırasına ve renklerine iyi bak!",
+1200
+],
+[
+"Birinci resim ikinciyle nasıl ilgiliyse, üçüncü resim de hangisiyle öyle ilgilidir?",
+1200
+],
+[
+"Soru işaretli yerde kaç tane olmalı?",
+1200
+],
+[
+"Sıradaki domino taşı hangisi olmalı?",
+1200
+],
+[
+"Bol ayrıntı, dolu bir sayfa ve kendine özgü fikirler resmi güçlendirir.",
+1200
+],
+[
+"Gri çizgiyi herkesin düşüneceği şeyden farklı bir şeye çevirmek yaratıcılığı gösterir.",
+1200
+],
+[
+"Gözlem çiziminde biçime, büyüklüğe ve ayrıntıya dikkat etmek önemlidir.",
+1200
+],
+[
+"Hikâye resminde olayı, yeri ve kişilerin ne yaptığını göstermek önemlidir.",
+1200
+],
+[
+"Jüri, üç şeyi birbirine bağlayan özgün bir fikir, dolu bir sayfa ve doğru oranlar arar.",
+1200
+],
+[
+"Hikâye resminde olayın nerede geçtiği, kimlerin ne yaptığı ve senin eklediğin hayal ürünü ayrıntılar önemlidir.",
+1200
+],
+[
+"İyi bir dönüşümde hayvanın tanınan parçaları yeni eşyada bir işe yarar.",
+1200
+],
+[
+"Bu resimde hangi şekiller var?",
+1200
+],
+[
+"Bu şekillere ve renklerine, sırasıyla iyi bak!",
+1200
+],
+[
+"Soru işaretli yere hangi parça gelmeli?",
+1200
+],
+[
+"Yaşasın Okulumuz",
+1200
+],
+[
+"la la",
+1200
+],
+[
+"na na",
+1200
+],
+[
+"naaa",
+1200
+],
+[
+"Yıldız oklara göre kutuları gezer. Yıldız nerede durur?",
+1073
+],
+[
+"Her ok bir kutu gitmek demek. Yıldızı başladığı yerden oklar nereyi gösteriyorsa o yöne birer birer kaydır. En son durduğu kutu doğru cevap.",
+1073
+],
+[
+"Örnekte birkaç ses art arda çalacak. Aynısı hangi şıkta?",
+1053
+],
+[
+"Bir ezgi dinleyeceksin. Sonra ezgiyi \"na na\" diye aynen söyle.",
+803
+],
+[
+"Şekli kâğıttan kaldırmadan çeviriyoruz; ayna gibi ters çevrilmiş olanlar yanlış. Parçaların birbirine göre yeri döndükten sonra da aynı kalır.",
+800
+],
+[
+"Kırmızı çizgi bir ayna. Şeklin aynadaki görüntüsü hangisi?",
+800
+],
+[
+"Gölge yalnız siyah biçimdir, renkler görünmez. Bütün parçalar yerinde ve aynı yönde olmalı; eksik, kaymış ya da ters olan gölge yanlış.",
+800
+],
+[
+"Boşluğun etrafındaki renklere bak: parçanın kenarlarındaki renkler aynı sırayla devam etmeli. Çevrilmiş, ters çevrilmiş ya da bir karesi farklı parça oturmaz.",
+800
+],
+[
+"Yığına tam tepeden bakınca hangisini görürüz?",
+800
+],
+[
+"Tepeden bakınca her sütunun yalnız en üstteki küpünün rengi görünür. Alttaki küpler üsttekilerin altında kalır. Boş yerler boş kalır; resimle aynı yönde bakıyoruz.",
+800
+],
+[
+"Hangisi ötekilerden biraz farklı?",
+800
+],
+[
+"Bu nesnelere ve baktıkları yöne iyi bak!",
+800
+],
+[
+"Boyalı kareler çizginin öbür yanında, sağ-sol ters görünür. Yalnız kaydırılmış kopya ya da bir karesi yanlış olan resim doğru değil; kareleri çizgiden aynı uzaklıkta say.",
+742
+],
+[
+"İki ses dinleyeceksin. Hangisi daha ince?",
+632
+],
+[
+"Yukarıdaki şekil hangi resmin içinde saklı?",
+622
+],
+[
+"Yukarıdaki şeklin bütün çizgileri bu resmin içinde saklı. Diğerlerinde bir çizgi eksik ya da şekil farklı.",
+622
+],
+[
+"İki ritim de aynı vuruşlardan oluşuyordu.",
+617
+],
+[
+"İki ezgi dinle. Hangisi daha yüksek sesle, yani daha güçlü çaldı?",
+617
+],
+[
+"Bunlar gibi olan hangisi?",
+617
+],
+[
+"Renkler yer değiştirirse hangisi olur?",
+617
+],
+[
+"Bu soruda her karenin rengi öbür renge dönüyor: koyu olan açık, açık olan koyu oluyor. Aynısını yukarıdaki desene yapıyoruz.",
+617
+],
+[
+"A, B ve C şıklarında birer ses var. En kalın ses hangisi?",
+609
+],
+[
+"İkinci ezgide bir ses değişti. Ezgiyi içinden mırıldanarak dinlersen farkı daha kolay yakalarsın.",
+607
+],
+[
+"İki ses de aynı yükseklikteydi.",
+605
+],
+[
+"İkisini de aynı çalgı çaldı.",
+605
+],
+[
+"Ayna çizgisi dikey: şeklin sağı sola, solu sağa geçer. Şekil çizgiden aynı uzaklıkta görünür.",
+599
+],
+[
+"Her şeklin bir sayısı var. Alttaki şekillerin şifresi hangi sayı?",
+599
+],
+[
+"Ezgi aynıydı ama sesin rengi farklıydı: iki ayrı çalgı çaldı.",
+595
+],
+[
+"İki ezgi notası notasına aynıydı.",
+593
+],
+[
+"A, B ve C şıklarında birer ses var. En ince ses hangisi?",
+591
+],
+[
+"İkinci ritimde uzun ve kısa vuruşların yeri değişti. Ritmi içinden \"ta, ti-ti\" diye sayarak dinleyebilirsin.",
+583
+],
+[
+"İki ezgi dinle. Hangisi daha hızlı çaldı?",
+583
+],
+[
+"Hangisi diğerlerine uymuyor?",
+583
+],
+[
+"ta, ti-ti",
+583
+],
+[
+"İki ses dinleyeceksin. Hangisi daha kalın?",
+568
+],
+[
+"Bu yapıya tam yukarıdan bakınca hangisini görürsün?",
+543
+],
+[
+"Yukarıdan bakınca her sütunun yalnız en üstteki küpü görünür; alttaki küpler görünmez. Küplerin yerleri yapıdaki gibi kalır, boş yerler boş görünür.",
+543
+],
+[
+"Hepsi aynı resim, yalnız birinde bir şeklin rengi değişmiş.",
+537
+],
+[
+"2 ses birlikte çaldı. Kalından inceye doğru içinden mırıldanmayı dene.",
+534
+],
+[
+"Hangisini gördün?",
+515
+],
+[
+"Bu resim az önce ekrandaydı. Diğerleri hiç yoktu.",
+515
+],
+[
+"İkinci ses değişti.",
+478
+],
+[
+"Hepsi aynı resim, yalnız birinde bir şekil başka tarafa dönmüş. Küçük şekillere tek tek bak.",
+461
+],
+[
+"Görünen kısımdaki desene bak. Eğik çizgiler eksik kısımda da aynı yönde ve aynı aralıkla devam eder. Diğer seçeneklerde desen kopuyor.",
+454
+],
+[
+"Üçüncü ses değişti.",
+433
+],
+[
+"Ezgi merdiven çıkar gibi inceliyor.",
+432
+],
+[
+"Ezgi merdiven iner gibi kalınlaşıyor.",
+427
+],
+[
+"C şıkkı örnekle aynı hızda, aynı güçte ve aynı seslerle çalındı.",
+420
+],
+[
+"Örnek ses B şıkkındaydı. Örnek sesi içinden \"naaa\" diye tutarsan şıklarla karşılaştırmak kolaylaşır.",
+419
+],
+[
+"B şıkkı örnek ritmin aynısıydı.",
+419
+],
+[
+"A şıkkındaki ritim farklıydı.",
+419
+],
+[
+"Şekil sağa doğru çeyrek tur dönünce hangisi olur?",
+414
+],
+[
+"A şıkkı örnekle aynıydı. Diğerlerinde seslerden biri biraz değişmişti.",
+412
+],
+[
+"B şıkkındaki akorda bir ses değişikti.",
+411
+],
+[
+"A şıkkında örnekteki iki ses kalından inceye tek tek çaldı. Jüride de bu iki sesi ayrı ayrı söylemen istenir.",
+410
+],
+[
+"B şıkkında örnekteki iki ses kalından inceye tek tek çaldı. Jüride de bu iki sesi ayrı ayrı söylemen istenir.",
+408
+],
+[
+"B şıkkı örnek ezginin aynısıydı. Diğerlerinde bir ya da iki ses değişmişti.",
+407
+],
+[
+"B şıkkı örnekle aynıydı. Diğerlerinde seslerden biri biraz değişmişti.",
+406
+],
+[
+"A şıkkı örnekle aynı hızda, aynı güçte ve aynı seslerle çalındı.",
+405
+],
+[
+"A şıkkındaki akorda bir ses değişikti.",
+403
+],
+[
+"A şıkkı örnek ritmin aynısıydı.",
+403
+],
+[
+"C şıkkındaki ritim farklıydı.",
+403
+],
+[
+"Hepsi aynı şeklin döndürülmüş hâli. Biri ise aynadaki gibi ters çevrilmiş; döndürerek diğerlerine benzetemezsin.",
+400
+],
+[
+"Şekil baş aşağı dönünce hangisi olur?",
+400
+],
+[
+"Baş aşağı dönünce şeklin üstü alta, altı üste gelir. Siyah noktaya bak: o da yukarıdan aşağıya geçer.",
+400
+],
+[
+"Kırmızı çizgi bir ayna. Şekillerin aynadaki görüntüsü hangisi?",
+400
+],
+[
+"Gölge yalnız siyah biçimdir. Parçaların yönüne, yerine ve aralarındaki boşluğa bak; ayna gibi ters ya da döndürülmüş olanlar yanlış.",
+400
+],
+[
+"Boşlukta iki renk var ve renklerin yeri önemli. Parçayı resimdeki gibi çevirmeden yerine koyduğumuzda renkler devam etmeli.",
+400
+],
+[
+"Kulelere tepeden bakınca soldan sağa hangi renkler görünür?",
+400
+],
+[
+"Yukarıdan bakınca her kulenin yalnız en üstteki küpü görünür. Soldan sağa kulelerin tepe renklerini sırayla söyle.",
+400
+],
+[
+"Katlayınca kâğıt iki kat olur, delik iki katı da deler. Açınca delik katlama çizgisinin öbür tarafında da çıkar, ayna gibi.",
+400
+],
+[
+"Hangi ızgara ötekilerden biraz farklı? Küçük şekillere tek tek bak.",
+400
+],
+[
+"Üstteki iki şifreye bak. Ortak şekilden her şeklin sayısını bul. Sonra alttaki şifreyi çöz.",
+400
+],
+[
+"Ekrandaki gri çizgiyi bir resmin parçası yap. Ne olabilir? Bir hayvan mı, bir eşya mı, bir yer mi? 6 dakikan var.",
+400
+],
+[
+"Ekrandaki gri çizgiyi bir resmin parçası yap. Ne olabilir? Bir hayvan mı, bir eşya mı, bir yer mi? 10 dakikan var.",
+400
+],
+[
+"Ekrandaki gri çizgiyi bir resmin parçası yap. Ne olabilir? Bir hayvan mı, bir eşya mı, bir yer mi? 15 dakikan var.",
+400
+],
+[
+"Uzun ve kısa nesnelere, baktıkları yöne iyi bak!",
+400
+],
+[
+"Bu yapıya tam üstten bakınca hangi rengi görürsün?",
+400
+],
+[
+"Şekiller hangi sırayla gösterilmişti?",
+399
+],
+[
+"A şıkkı örnek ezginin aynısıydı. Diğerlerinde bir ya da iki ses değişmişti.",
+398
+],
+[
+"Bir ezgi dinleyeceksin. Bu kez bağlama çalacak. Sonra ezgiyi \"na na\" diye aynen söyle.",
+397
+],
+[
+"Örnek ses C şıkkındaydı. Örnek sesi içinden \"naaa\" diye tutarsan şıklarla karşılaştırmak kolaylaşır.",
+396
+],
+[
+"C şıkkı örnek ezginin aynısıydı. Diğerlerinde bir ya da iki ses değişmişti.",
+395
+],
+[
+"C şıkkındaki akorda bir ses değişikti.",
+386
+],
+[
+"Şekil sola doğru çeyrek tur dönünce hangisi olur?",
+386
+],
+[
+"Örnek ses A şıkkındaydı. Örnek sesi içinden \"naaa\" diye tutarsan şıklarla karşılaştırmak kolaylaşır.",
+385
+],
+[
+"İlk desen nasıl değiştiyse, üçüncü desen de öyle değişmeli. Soru işaretine hangisi gelir?",
+383
+],
+[
+"C şıkkı örnekle aynıydı. Diğerlerinde seslerden biri biraz değişmişti.",
+382
+],
+[
+"C şıkkında örnekteki iki ses kalından inceye tek tek çaldı. Jüride de bu iki sesi ayrı ayrı söylemen istenir.",
+382
+],
+[
+"C şıkkı örnek ritmin aynısıydı.",
+378
+],
+[
+"B şıkkındaki ritim farklıydı.",
+378
+],
+[
+"B şıkkı örnekle aynı hızda, aynı güçte ve aynı seslerle çalındı.",
+375
+],
+[
+"B şıkkı örneğin aynısıydı.",
+369
+],
+[
+"A şıkkı örneğin aynısıydı.",
+346
+],
+[
+"Diğer üç resmin içinde yukarıdaki şeklin çizgilerini bulabilirsin. Yalnız bunda şeklin bütün çizgileri yok.",
+343
+],
+[
+"3 ses birlikte çaldı. Kalından inceye doğru içinden mırıldanmayı dene.",
+340
+],
+[
+"C şıkkı örneğin aynısıydı.",
+338
+],
+[
+"Sıradaki şekil hangisi olmalı?",
+335
+],
+[
+"İkinci ses birinciden daha kalındı.",
+326
+],
+[
+"Tek bir ses çaldı.",
+326
+],
+[
+"Her satırda şekil aynı kalıyor, sütunlarda renk aynı kalıyor.",
+325
+],
+[
+"4 ses çaldı. Her ses için içinden bir parmağını kaldırarak sayabilirsin.",
+322
+],
+[
+"İkinci ses daha ince, yani daha tiz. İnce ses kuş cıvıltısı gibi, kalın ses ayı homurtusu gibi düşünebilirsin.",
+319
+],
+[
+"Boyalı kareler çizginin öbür yanında, alt-üst ters görünür. Yalnız kaydırılmış kopya ya da bir karesi yanlış olan resim doğru değil; kareleri çizgiden aynı uzaklıkta say.",
+319
+],
+[
+"Sıradaki resimde kaç şekil olmalı?",
+319
+],
+[
+"Birinci ses daha ince, yani daha tiz. İnce ses kuş cıvıltısı gibi, kalın ses ayı homurtusu gibi düşünebilirsin.",
+313
+],
+[
+"İkinci ezgi daha güçlü çaldı. Ses gücü ile ince-kalınlık farklı şeylerdir.",
+309
+],
+[
+"Birinci ezgi daha güçlü çaldı. Ses gücü ile ince-kalınlık farklı şeylerdir.",
+308
+],
+[
+"Birinci ezgi daha hızlıydı; sesler daha sık geldi.",
+304
+],
+[
+"İkinci ses daha kalın, yani daha pes. İnce ses kuş cıvıltısı gibi, kalın ses ayı homurtusu gibi düşünebilirsin.",
+295
+],
+[
+"Dördüncü ses değişti.",
+289
+],
+[
+"Balık hangi yöne bakıyordu?",
+286
+],
+[
+"Hangisini görmedin?",
+284
+],
+[
+"Üç resmi az önce gördün. Bu resim ekranda yoktu.",
+284
+],
+[
+"İkinci ezgi daha hızlıydı; sesler daha sık geldi.",
+279
+],
+[
+"A şıkkı örnekle aynıydı. Diğerlerinde üç sesten biri biraz kaymıştı.",
+276
+],
+[
+"Birinci ses daha kalın, yani daha pes. İnce ses kuş cıvıltısı gibi, kalın ses ayı homurtusu gibi düşünebilirsin.",
+273
+],
+[
+"İkinci ses birinciden daha inceydi.",
+269
+],
+[
+"C şıkkı örnekle aynıydı. Diğerlerinde üç sesten biri biraz kaymıştı.",
+266
+],
+[
+"Ok hangi yöne gösteriyordu?",
+261
+],
+[
+"B şıkkı örnekle aynıydı. Diğerlerinde üç sesten biri biraz kaymıştı.",
+258
+],
+[
+"Bu yapıyı yukarıdan bakınca saat yönünde çeyrek tur çevirirsek hangisi olur?",
+257
+],
+[
+"Yapıyı, saatin dönen ibreleri gibi çeyrek tur çeviriyoruz. Her küp renkleriyle birlikte yer değiştirir; sağdaki sütun alta, alttaki sütun sola gelir.",
+257
+],
+[
+"Bayrak hangi yöne bakıyordu?",
+253
+],
+[
+"3 ses çaldı. Her ses için içinden bir parmağını kaldırarak sayabilirsin.",
+250
+],
+[
+"Kâğıdı her açtığında delikler kat çizgisinin öbür yanına ayna gibi geçer. 2 delik, 1 kez açılınca 4 delik olur.",
+240
+],
+[
+"Yukarıdaki şekil hangi resmin içinde saklı? Şekil dönmüş olabilir.",
+235
+],
+[
+"Yukarıdaki şeklin bütün çizgileri bu resmin içinde saklı. Diğerlerinde bir çizgi eksik ya da şekil farklı. Şekil dönmüş olabilir; çevirerek bak.",
+235
+],
+[
+"A şıkkındaki ses daha inceydi; diğer ikisi aynıydı.",
+227
+],
+[
+"Görünen kısımdaki desene bak. Yatay çizgiler eksik kısımda da aynı aralıkla ve aynı renk sırasıyla devam eder. Diğer seçeneklerde desen kopuyor.",
+224
+],
+[
+"Görünen kısımdaki desene bak. Dikey çizgiler eksik kısımda da aynı aralıkla ve aynı renk sırasıyla devam eder. Diğer seçeneklerde desen kopuyor.",
+214
+],
+[
+"Şekil her adımda biraz daha büyüyor. Sıradaki, bir adım daha büyük olan.",
+213
+],
+[
+"En kalın (pes) ses B şıkkındaydı.",
+212
+],
+[
+"En kalın (pes) ses C şıkkındaydı.",
+211
+],
+[
+"En ince (tiz) ses A şıkkındaydı.",
+209
+],
+[
+"Hepsi aynı renk, yalnız biri farklı renk.",
+209
+],
+[
+"Ayna çizgisi yatay: şeklin üstü alta, altı üste geçer. Her şekil çizgiden aynı uzaklıkta kalır.",
+207
+],
+[
+"A şıkkındaki ses daha kalındı; diğer ikisi aynıydı.",
+206
+],
+[
+"C şıkkındaki ses daha kalındı; diğer ikisi aynıydı.",
+204
+],
+[
+"Şekil hem değişiyor hem de renk değişiyor. Sıradaki hangisi?",
+203
+],
+[
+"Bu şekilde kaç tane kare var? Küçük büyük hepsini say.",
+202
+],
+[
+"Hepsi aynı resim, yalnız birinde bir şekil başka bir şekil olmuş.",
+202
+],
+[
+"C şıkkındaki ses daha inceydi; diğer ikisi aynıydı.",
+201
+],
+[
+"Ayna çizgisi yatay: şeklin üstü alta, altı üste geçer. Şekil çizgiden aynı uzaklıkta görünür.",
+201
+],
+[
+"Kâğıdı her açtığında delikler kat çizgisinin öbür yanına ayna gibi geçer. 1 delik, 2 kez açılınca 4 delik olur.",
+201
+],
+[
+"Bu şifre hangi şekillerden oluşuyor?",
+201
+],
+[
+"İlk çiftte her karenin rengi öbür renge dönüyor, sonra resim aynadaki gibi sağdan sola çevriliyor. Aynısını yukarıdaki desene yapıyoruz.",
+200
+],
+[
+"Renkler yer değişsin, sonra resim aynadaki gibi çevrilsin. Hangisi olur?",
+200
+],
+[
+"Bu soruda her karenin rengi öbür renge dönüyor, sonra resim aynadaki gibi sağdan sola çevriliyor. Aynısını yukarıdaki desene yapıyoruz.",
+200
+],
+[
+"5 ses çaldı. Her ses için içinden bir parmağını kaldırarak sayabilirsin.",
+198
+],
+[
+"B şıkkındaki ses daha kalındı; diğer ikisi aynıydı.",
+198
+],
+[
+"Her satırda renk aynı, her sütunda şekil aynı.",
+198
+],
+[
+"Bu şekilde kaç tane üçgen var? Küçük büyük hepsini say.",
+198
+],
+[
+"6 ses çaldı. Her ses için içinden bir parmağını kaldırarak sayabilirsin.",
+197
+],
+[
+"Şekillerin sayısı ve büyüklüğü değişiyor. Sıradaki hangisi?",
+197
+],
+[
+"Bu resim hangi kutudaydı? İşaretli kutuyu seç.",
+194
+],
+[
+"Bu resim ızgarada sarı noktayla gösterilen kutudaydı. Kutuların yerine bakmıştık.",
+194
+],
+[
+"En ince (tiz) ses B şıkkındaydı.",
+193
+],
+[
+"Ayna çizgisi dikey: şeklin sağı sola, solu sağa geçer. Her şekil çizgiden aynı uzaklıkta kalır.",
+193
+],
+[
+"Hepsi aynı şekil, yalnız biri farklı şekil.",
+191
+],
+[
+"En ince (tiz) ses C şıkkındaydı.",
+189
+],
+[
+"İlk çiftte şekil sayısı ikiye çıkıyor. Aynısını üçüncü şekle yapıyoruz.",
+189
+],
+[
+"Her adımda bir şekil eksiliyor. Sıradakinde bir tane daha az olmalı.",
+187
+],
+[
+"En kalın (pes) ses A şıkkındaydı.",
+186
+],
+[
+"İlk çiftte her karenin rengi öbür renge dönüyor: koyu olan açık, açık olan koyu oluyor. Aynısını yukarıdaki desene yapıyoruz.",
+183
+],
+[
+"Yukarıdaki şekil hangi resmin içinde yok?",
+178
+],
+[
+"Yukarıdaki şekil hangi resmin içinde yok? Şekil dönmüş olabilir.",
+165
+],
+[
+"B şıkkındaki ses daha inceydi; diğer ikisi aynıydı.",
+164
+],
+[
+"Kâğıdı her açtığında delikler kat çizgisinin öbür yanına ayna gibi geçer. 3 delik, 2 kez açılınca 12 delik olur.",
+164
+],
+[
+"Kâğıdı her açtığında delikler kat çizgisinin öbür yanına ayna gibi geçer. 2 delik, 2 kez açılınca 8 delik olur.",
+153
+],
+[
+"Şekil her adımda aynı yöne biraz daha dönüyor. Renk satır boyunca aynı.",
+150
+],
+[
+"Dikkat! Bu kez örneğin aynısı OLMAYAN şıkkı bul.",
+147
+],
+[
+"aynısı olmayan",
+147
+],
+[
+"Şekil parçalara bölünüyor. Sıradaki hangisi?",
+146
+],
+[
+"Şekil önce bir, sonra iki, sonra dört parçaya bölündü. Sıradakinde parçalar yine ikiye katlanıp sekiz parça olur.",
+146
+],
+[
+"C şıkkı örnekle aynıydı.",
+145
+],
+[
+"Satırda şekil aynı; soldan sağa sayı bir artıyor.",
+141
+],
+[
+"Her satırda her şekil ve her sayı birer kez var.",
+140
+],
+[
+"C şıkkındaki ezgi bir sesi farklıydı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+139
+],
+[
+"Boyalı kareler çizginin öbür yanında, çapraz ayna görünür. Yalnız kaydırılmış kopya ya da bir karesi yanlış olan resim doğru değil; kareleri çizgiden aynı uzaklıkta say.",
+139
+],
+[
+"Her şekil ikişer kez geliyor, sonra öbürüne geçiyor.",
+138
+],
+[
+"İki şekil sırayla tekrar ediyor.",
+137
+],
+[
+"Her satırda üç şekil de birer kez var; eksik olan şekil gelir. Renk satır boyunca aynı.",
+136
+],
+[
+"Ezgi hep aynı seste kalıyor.",
+135
+],
+[
+"Renkler önemli değil; diğerlerinin içi aynı desende, bunun deseni farklı.",
+135
+],
+[
+"İlk çiftte şekil küçülüyor. Aynısını üçüncü şekle yapıyoruz.",
+134
+],
+[
+"Her adımda bir şekil daha ekleniyor. Sıradakinde bir tane daha fazla olmalı.",
+132
+],
+[
+"Görünen kısımdaki desene bak. Noktalar eksik kısımda da aynı aralıkla, sıra bozulmadan devam eder. Diğer seçeneklerde desen kopuyor.",
+130
+],
+[
+"2 ses çaldı. Her ses için içinden bir parmağını kaldırarak sayabilirsin.",
+128
+],
+[
+"B şıkkı örnekle aynıydı.",
+128
+],
+[
+"A şıkkı örnekle aynıydı.",
+127
+],
+[
+"A şıkkındaki ezgi bir sesi farklıydı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+127
+],
+[
+"Ok yukarı bakıyor. Oklara bak. Yukarı ok ileri gitmek, bükülü ok dönmek demek. Ok nerede durur?",
+127
+],
+[
+"Ok ilk önce yukarı bakıyor. İleri oklarında bakılan yöne gider, bükülü okta sağa ya da sola döner. Adım adım izleyince işaretli kutuya varır.",
+127
+],
+[
+"Ezgi önce çıkıp sonra iniyor.",
+126
+],
+[
+"Renkler sırayla değişiyor.",
+125
+],
+[
+"Şekil her adımda biraz daha küçülüyor. Sıradaki, bir adım daha küçük olan.",
+122
+],
+[
+"B şıkkındaki ezgi bir sesi farklıydı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+118
+],
+[
+"Görünen kısımdaki desene bak. Damalar eksik kısımda da sırayla devam eder. Diğer seçeneklerde desen kopuyor.",
+118
+],
+[
+"İlk çiftte şekil rengi değişiyor. Aynısını üçüncü şekle yapıyoruz.",
+113
+],
+[
+"Balık sağa bakıyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+113
+],
+[
+"Her satırda ve sütunda her şekil ve her renk birer kez kullanılıyor; eksik olanı bul.",
+110
+],
+[
+"Her seferinde sayı iki katına çıkıyor. Böylece 8 tane olmalı.",
+110
+],
+[
+"Eklenen sayı her seferinde bir artıyor: 2, 3, 4 tane eklendi. Böylece 10 tane olmalı.",
+110
+],
+[
+"Kısa olan ok hangisiydi?",
+110
+],
+[
+"Her adımda bir şekil daha ekleniyor ama şekiller küçülüyor. Sıradakinde şekiller daha çok ve daha küçük.",
+109
+],
+[
+"C şıkkındaki ezgi daha hızlı ya da yavaş çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+108
+],
+[
+"Üstten bakınca yalnız en üstteki küp görünür. En üstteki küp kırmızı.",
+106
+],
+[
+"7 ses çaldı. Her ses için içinden bir parmağını kaldırarak sayabilirsin.",
+105
+],
+[
+"Üstten bakınca yalnız en üstteki küp görünür. En üstteki küp mavi.",
+104
+],
+[
+"Balık sola bakıyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+102
+],
+[
+"Şekil her adımda hem büyüyor hem de rengi koyulaşıyor. Sıradaki hem en büyük hem en koyu olmalı.",
+102
+],
+[
+"Şekil her adımda hem küçülüyor hem de rengi açılıyor. Sıradaki hem en küçük hem en açık olmalı.",
+101
+],
+[
+"Uzun olan balık hangisiydi?",
+99
+],
+[
+"Ok sola gösteriyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+98
+],
+[
+"Bayrak sağa bakıyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+97
+],
+[
+"Uzun olan ok hangisiydi?",
+97
+],
+[
+"Üstten bakınca yalnız en üstteki küp görünür. En üstteki küp sarı.",
+95
+],
+[
+"Üstten bakınca yalnız en üstteki küp görünür. En üstteki küp yeşil.",
+95
+],
+[
+"C şıkkındaki ezgi daha güçlü ya da daha hafif çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+94
+],
+[
+"B şıkkındaki ezgi daha hızlı ya da yavaş çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+94
+],
+[
+"Kısa olan balık hangisiydi?",
+94
+],
+[
+"B şıkkındaki ezgi daha güçlü ya da daha hafif çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+92
+],
+[
+"Ok sağa gösteriyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+92
+],
+[
+"A şıkkındaki ezgi daha güçlü ya da daha hafif çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+91
+],
+[
+"Ok her seferinde saat yönünde bir çeyrek dönüyor.",
+90
+],
+[
+"Şekil her adımda dönüyor ve bir ters bir düz geliyor.",
+90
+],
+[
+"Bayrak sola bakıyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+90
+],
+[
+"A şıkkındaki ezgi daha hızlı ya da yavaş çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+89
+],
+[
+"En sağda hangi resim vardı?",
+88
+],
+[
+"Resimler soldan sağa dizilmişti. En sağdaki bu resimdi.",
+88
+],
+[
+"Her adımda bir şekil azalıyor ama kalanlar büyüyor. Sıradakinde şekil daha az ve daha büyük.",
+88
+],
+[
+"Şekil sayısı 1, 2, 3, 4 diye artıyor, sonra yeniden 1.",
+87
+],
+[
+"Dizi gidip geri dönüyor: birinci, ikinci, üçüncü, ikinci, sonra yeniden birinci.",
+85
+],
+[
+"İlk çiftte şekil aynadaki gibi ters dönüyor. Aynısını üçüncü şekle yapıyoruz.",
+85
+],
+[
+"Bir balon satıcısının bütün balonları birden uçtu. Neler oldu? Çiz. 8 dakikan var.",
+85
+],
+[
+"Bir tane birinci şekil, iki tane ikinci şekil, sonra yeniden başlıyor.",
+84
+],
+[
+"Sayı 1, 2, 3 diye artıyor, renk ise bir o bir bu.",
+84
+],
+[
+"Birinci kutuda ne vardı?",
+83
+],
+[
+"İlk çiftte şekil çeyrek tur dönüyor. Aynısını üçüncü şekle yapıyoruz.",
+82
+],
+[
+"İlk çiftte şekil içi çizgili oluyor. Aynısını üçüncü şekle yapıyoruz.",
+82
+],
+[
+"Üçüncü kutuda ne vardı?",
+82
+],
+[
+"İkinci kutuda ne vardı?",
+81
+],
+[
+"Ezgi önce inip sonra çıkıyor.",
+80
+],
+[
+"İlk çiftte şekil baş aşağı dönüyor. Aynısını üçüncü şekle yapıyoruz.",
+78
+],
+[
+"Bir çocuk bahçede sihirli bir tohum buldu ve ekti. Ertesi gün ne oldu? Çiz. 15 dakikan var.",
+78
+],
+[
+"En solda hangi resim vardı?",
+77
+],
+[
+"Resimler soldan sağa dizilmişti. En soldaki bu resimdi.",
+77
+],
+[
+"Şekiller üçlü, renkler ikili tekrar ediyor; ikisine ayrı ayrı bak.",
+75
+],
+[
+"Terazi dengede. 1 daire kaç yıldız eder?",
+75
+],
+[
+"Her seferinde iki tane daha ekleniyor. Böylece 8 tane olmalı.",
+75
+],
+[
+"Renkler önemli değil; diğerlerinde 2 şekil var, bunda farklı sayıda.",
+74
+],
+[
+"Terazi dengede. 1 üçgen kaç daire eder?",
+74
+],
+[
+"Kardan adam yaz gelince tatile çıkmak istedi. Nereye gitti? Çiz. 15 dakikan var.",
+74
+],
+[
+"Terazi dengede. 1 yıldız kaç kare eder?",
+73
+],
+[
+"Terazi dengede. 1 üçgen kaç yıldız eder?",
+73
+],
+[
+"Kardan adam yaz gelince tatile çıkmak istedi. Nereye gitti? Çiz. 12 dakikan var.",
+73
+],
+[
+"Şekil küçük, orta, büyük diye büyüyor, sonra yeniden küçülüyor.",
+72
+],
+[
+"Terazi dengede. 1 üçgen kaç kare eder?",
+72
+],
+[
+"Her seferinde iki tane daha ekleniyor. Böylece 9 tane olmalı.",
+72
+],
+[
+"Terazi dengede. 1 yıldız kaç üçgen eder?",
+69
+],
+[
+"Küçük bir kedi ağaca tırmanmış ve inemiyor. Sonra ne oldu? Çiz. 8 dakikan var.",
+69
+],
+[
+"Bir çocuk bahçede sihirli bir tohum buldu ve ekti. Ertesi gün ne oldu? Çiz. 12 dakikan var.",
+69
+],
+[
+"Bir balon satıcısının bütün balonları birden uçtu. Neler oldu? Çiz. 12 dakikan var.",
+68
+],
+[
+"Bir balon satıcısının bütün balonları birden uçtu. Neler oldu? Çiz. 15 dakikan var.",
+68
+],
+[
+"Üç şekil hep aynı sırayla tekrar ediyor.",
+67
+],
+[
+"Diğerlerinin hepsi köşeli, bu yuvarlak.",
+67
+],
+[
+"Odandaki bir oyuncağı çiz. Küçük ayrıntılarını ekle. 8 dakikan var.",
+67
+],
+[
+"Mutfakta annesine pasta yapmaya yardım eden iki kardeş, un torbasını devirince bütün mutfak bembeyaz oldu. Tam o sırada oyuncakları da canlanıp yardıma geldi. Mutfakta neler oldu? Çiz. 12 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+67
+],
+[
+"Nokta karenin köşelerinde saat yönünde dolaşıyor.",
+66
+],
+[
+"Diğerlerinin hepsi yuvarlak, bunun köşeleri var.",
+66
+],
+[
+"Terazi dengede. 1 daire kaç üçgen eder?",
+66
+],
+[
+"Küçük bir kedi ağaca tırmanmış ve inemiyor. Sonra ne oldu? Çiz. 12 dakikan var.",
+66
+],
+[
+"Dedenin bahçesinde dev bir karpuz yetişti. Herkes ne yaptı? Çiz. 15 dakikan var.",
+65
+],
+[
+"Dedenin bahçesinde dev bir karpuz yetişti. Herkes ne yaptı? Çiz. 8 dakikan var.",
+64
+],
+[
+"Kaplumbağa ile tavşan yeniden yarışıyor. Bu kez yarış nerede? Çiz. 12 dakikan var.",
+64
+],
+[
+"Kaplumbağa ile tavşan yeniden yarışıyor. Bu kez yarış nerede? Çiz. 8 dakikan var.",
+63
+],
+[
+"Terazi dengede. 1 kare kaç üçgen eder?",
+62
+],
+[
+"Terazi dengede. 1 daire kaç kare eder?",
+62
+],
+[
+"Her seferinde iki tane daha ekleniyor. Böylece 7 tane olmalı.",
+62
+],
+[
+"A şıkkındaki ezgi kesik kesik çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+61
+],
+[
+"B şıkkındaki ezgi kesik kesik çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+60
+],
+[
+"Terazi dengede. 1 yıldız kaç daire eder?",
+60
+],
+[
+"Bir saksı bitkisini ya da çiçeği yapraklarını sayarak çiz. 12 dakikan var.",
+60
+],
+[
+"Kardan adam yaz gelince tatile çıkmak istedi. Nereye gitti? Çiz. 8 dakikan var.",
+60
+],
+[
+"Dedenin bahçesinde dev bir karpuz yetişti. Herkes ne yaptı? Çiz. 12 dakikan var.",
+60
+],
+[
+"Dedesinin tavan arasında eski bir dürbün bulan Zeynep, dürbünle baktığı her şeyin yüz yıl sonraki hâlini görüyordu. Önce kendi sokaklarına baktı. Ne gördü? Çiz. 25 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+60
+],
+[
+"Görünen kısımdaki desene bak. Halkalar ortadan dışarı doğru aynı sırayla ve aynı kalınlıkta devam eder. Diğer seçeneklerde desen kopuyor.",
+60
+],
+[
+"Bir ayakkabıyı önüne koy, bağcıklarına kadar çiz. 15 dakikan var.",
+59
+],
+[
+"Bir çocuk bahçede sihirli bir tohum buldu ve ekti. Ertesi gün ne oldu? Çiz. 8 dakikan var.",
+59
+],
+[
+"Küçük bir kedi ağaca tırmanmış ve inemiyor. Sonra ne oldu? Çiz. 15 dakikan var.",
+59
+],
+[
+"Bir sabah mahalledeki bütün kediler aynı anda kayboldu. Çocuklar iz sürdü ve parkın ortasındaki yaşlı ağacın kovuğuna kadar geldiler. Kovuğun içinden müzik sesi geliyordu. İçeri baktıklarında ne gördüler? Çiz. 40 dakikan var. Önce birkaç dakika düşün, sonra çiz. Yalnız kurşun kalem kullan.",
+59
+],
+[
+"Mor olan hangi şekildi?",
+59
+],
+[
+"Renkler önemli değil; diğerlerinde 3 şekil var, bunda farklı sayıda.",
+58
+],
+[
+"Terazi dengede. 1 kare kaç yıldız eder?",
+58
+],
+[
+"Terazi dengede. 1 kare kaç daire eder?",
+56
+],
+[
+"Bir meyveyi (elma, muz ya da portakal) masaya koy ve çiz. Gölgesini de unutma. 15 dakikan var.",
+56
+],
+[
+"Kaplumbağa ile tavşan yeniden yarışıyor. Bu kez yarış nerede? Çiz. 15 dakikan var.",
+56
+],
+[
+"Deniz kenarında kumdan kale yapan Ali, kumun altında parlayan bir anahtar buldu. Anahtarı çevirince deniz ikiye ayrıldı ve aşağı inen bir merdiven çıktı. Ali merdivenden indi. Aşağıda neler vardı? Çiz. 40 dakikan var. Önce birkaç dakika düşün, sonra çiz. Yalnız kurşun kalem kullan.",
+56
+],
+[
+"Sırayla bir tane, sonra iki tane ekleniyor. Böylece 9 tane olmalı.",
+53
+],
+[
+"Yakınındaki bir bardağı ya da kupayı dikkatle incele ve gördüğün gibi çiz. 8 dakikan var.",
+53
+],
+[
+"Bir meyveyi (elma, muz ya da portakal) masaya koy ve çiz. Gölgesini de unutma. 12 dakikan var.",
+53
+],
+[
+"Pencereden bak; gördüğün manzarayı çiz. 12 dakikan var.",
+53
+],
+[
+"Odandaki bir oyuncağı çiz. Küçük ayrıntılarını ekle. 12 dakikan var.",
+53
+],
+[
+"Bir saksı bitkisini ya da çiçeği yapraklarını sayarak çiz. 15 dakikan var.",
+53
+],
+[
+"Ece ile kardeşi bodrumda kocaman bir karton kutu buldular. Kutuyu boyadılar, kanat taktılar ve içine oturdular. Bir düğmeye basınca kutu sallanmaya başladı ve gökyüzüne yükseldi. Bulutların arasından geçtiler ve hiç görmedikleri bir gezegene vardılar. Bu gezegende neler vardı, orada kimlerle karşılaştılar? Çiz. 12 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+53
+],
+[
+"Deniz kenarında kumdan kale yapan Ali, kumun altında parlayan bir anahtar buldu. Anahtarı çevirince deniz ikiye ayrıldı ve aşağı inen bir merdiven çıktı. Ali merdivenden indi. Aşağıda neler vardı? Çiz. 25 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+53
+],
+[
+"Ormanda sabah sporu yapan bir öğretmen ve öğrencilerine ormandaki hayvanlar da katıldı. Herkes bir hareket öğretti. Bu sabah sporu nasıl geçti? Çiz. 25 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+53
+],
+[
+"Mutfakta annesine pasta yapmaya yardım eden iki kardeş, un torbasını devirince bütün mutfak bembeyaz oldu. Tam o sırada oyuncakları da canlanıp yardıma geldi. Mutfakta neler oldu? Çiz. 25 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+53
+],
+[
+"Dedesinin tavan arasında eski bir dürbün bulan Zeynep, dürbünle baktığı her şeyin yüz yıl sonraki hâlini görüyordu. Önce kendi sokaklarına baktı. Ne gördü? Çiz. 40 dakikan var. Önce birkaç dakika düşün, sonra çiz. Yalnız kurşun kalem kullan.",
+53
+],
+[
+"Mavi olan hangi şekildi?",
+53
+],
+[
+"B şıkkı örnekten farklıydı; soru \"aynısı olmayan\" diyordu.",
+52
+],
+[
+"Masadaki üç eşyayı yan yana koy; hangisi önde, hangisi arkada, öyle çiz. 15 dakikan var.",
+52
+],
+[
+"Yağmur o kadar çok yağdı ki şehirdeki bütün sokaklar dereye döndü. İnsanlar işe ve okula gitmenin yeni yollarını buldu. Şehir o gün nasıl görünüyordu? Çiz. 40 dakikan var. Önce birkaç dakika düşün, sonra çiz. Yalnız kurşun kalem kullan.",
+52
+],
+[
+"A şıkkı örnekten farklıydı; soru \"aynısı olmayan\" diyordu.",
+51
+],
+[
+"Sırayla bir tane, sonra iki tane ekleniyor. Böylece 8 tane olmalı.",
+51
+],
+[
+"Kendi elini masaya koy, parmaklarına bakarak çiz. 8 dakikan var.",
+51
+],
+[
+"Yakınındaki bir bardağı ya da kupayı dikkatle incele ve gördüğün gibi çiz. 12 dakikan var.",
+51
+],
+[
+"Bir ayakkabıyı önüne koy, bağcıklarına kadar çiz. 12 dakikan var.",
+51
+],
+[
+"Odandaki bir oyuncağı çiz. Küçük ayrıntılarını ekle. 15 dakikan var.",
+51
+],
+[
+"Pencereden bak; gördüğün manzarayı çiz. 15 dakikan var.",
+51
+],
+[
+"Okulun bahçesindeki çınar ağacı bir gece konuşmaya başladı. Sabah gelen çocuklara bir dilek hakkı verdi. Sınıfın dileği bütün okulu değiştirdi. Ertesi gün okul nasıl görünüyordu? Çiz. 12 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+51
+],
+[
+"Ece ile kardeşi bodrumda kocaman bir karton kutu buldular. Kutuyu boyadılar, kanat taktılar ve içine oturdular. Bir düğmeye basınca kutu sallanmaya başladı ve gökyüzüne yükseldi. Bulutların arasından geçtiler ve hiç görmedikleri bir gezegene vardılar. Bu gezegende neler vardı, orada kimlerle karşılaştılar? Çiz. 25 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+51
+],
+[
+"Bir sabah mahalledeki bütün kediler aynı anda kayboldu. Çocuklar iz sürdü ve parkın ortasındaki yaşlı ağacın kovuğuna kadar geldiler. Kovuğun içinden müzik sesi geliyordu. İçeri baktıklarında ne gördüler? Çiz. 25 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+51
+],
+[
+"Mutfakta annesine pasta yapmaya yardım eden iki kardeş, un torbasını devirince bütün mutfak bembeyaz oldu. Tam o sırada oyuncakları da canlanıp yardıma geldi. Mutfakta neler oldu? Çiz. 40 dakikan var. Önce birkaç dakika düşün, sonra çiz. Yalnız kurşun kalem kullan.",
+51
+],
+[
+"Ormanda sabah sporu yapan bir öğretmen ve öğrencilerine ormandaki hayvanlar da katıldı. Herkes bir hareket öğretti. Bu sabah sporu nasıl geçti? Çiz. 40 dakikan var. Önce birkaç dakika düşün, sonra çiz. Yalnız kurşun kalem kullan.",
+51
+],
+[
+"Sarı olan hangi şekildi?",
+51
+],
+[
+"Pencereden bak; gördüğün manzarayı çiz. 8 dakikan var.",
+50
+],
+[
+"Ormanda sabah sporu yapan bir öğretmen ve öğrencilerine ormandaki hayvanlar da katıldı. Herkes bir hareket öğretti. Bu sabah sporu nasıl geçti? Çiz. 12 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+50
+],
+[
+"Masadaki üç eşyayı yan yana koy; hangisi önde, hangisi arkada, öyle çiz. 8 dakikan var.",
+49
+],
+[
+"Yağmur o kadar çok yağdı ki şehirdeki bütün sokaklar dereye döndü. İnsanlar işe ve okula gitmenin yeni yollarını buldu. Şehir o gün nasıl görünüyordu? Çiz. 12 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+49
+],
+[
+"Kaç tane üçgen var?",
+48
+],
+[
+"Her seferinde bir tane daha ekleniyor. Böylece 6 tane olmalı.",
+48
+],
+[
+"Kırmızı olan hangi şekildi?",
+48
+],
+[
+"Turuncu olan hangi şekildi?",
+47
+],
+[
+"Bir ayakkabıyı önüne koy, bağcıklarına kadar çiz. 8 dakikan var.",
+46
+],
+[
+"Bir sabah mahalledeki bütün kediler aynı anda kayboldu. Çocuklar iz sürdü ve parkın ortasındaki yaşlı ağacın kovuğuna kadar geldiler. Kovuğun içinden müzik sesi geliyordu. İçeri baktıklarında ne gördüler? Çiz. 12 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+46
+],
+[
+"C şıkkındaki ezgi kesik kesik çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+45
+],
+[
+"C şıkkı örnekten farklıydı; soru \"aynısı olmayan\" diyordu.",
+44
+],
+[
+"Kendi elini masaya koy, parmaklarına bakarak çiz. 12 dakikan var.",
+44
+],
+[
+"Okulun bahçesindeki çınar ağacı bir gece konuşmaya başladı. Sabah gelen çocuklara bir dilek hakkı verdi. Sınıfın dileği bütün okulu değiştirdi. Ertesi gün okul nasıl görünüyordu? Çiz. 25 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+44
+],
+[
+"Yeşil olan hangi şekildi?",
+44
+],
+[
+"Her seferinde 1 tane daha ekleniyor. Böylece 6 tane olmalı.",
+43
+],
+[
+"Bir saksı bitkisini ya da çiçeği yapraklarını sayarak çiz. 8 dakikan var.",
+43
+],
+[
+"Dedesinin tavan arasında eski bir dürbün bulan Zeynep, dürbünle baktığı her şeyin yüz yıl sonraki hâlini görüyordu. Önce kendi sokaklarına baktı. Ne gördü? Çiz. 12 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+43
+],
+[
+"Kâğıdı her açtığında delikler kat çizgisinin öbür yanına ayna gibi geçer. 3 delik, 1 kez açılınca 6 delik olur.",
+42
+],
+[
+"Kaç tane kırmızı şekil var?",
+42
+],
+[
+"Tam ortada hangi resim vardı?",
+42
+],
+[
+"Beş resmin tam ortasındaki bu resimdi.",
+42
+],
+[
+"Yakınındaki bir bardağı ya da kupayı dikkatle incele ve gördüğün gibi çiz. 15 dakikan var.",
+42
+],
+[
+"Ece ile kardeşi bodrumda kocaman bir karton kutu buldular. Kutuyu boyadılar, kanat taktılar ve içine oturdular. Bir düğmeye basınca kutu sallanmaya başladı ve gökyüzüne yükseldi. Bulutların arasından geçtiler ve hiç görmedikleri bir gezegene vardılar. Bu gezegende neler vardı, orada kimlerle karşılaştılar? Çiz. 40 dakikan var. Önce birkaç dakika düşün, sonra çiz. Yalnız kurşun kalem kullan.",
+42
+],
+[
+"Her seferinde 1 tane daha ekleniyor. Böylece 7 tane olmalı.",
+41
+],
+[
+"Bir meyveyi (elma, muz ya da portakal) masaya koy ve çiz. Gölgesini de unutma. 8 dakikan var.",
+41
+],
+[
+"Deniz kenarında kumdan kale yapan Ali, kumun altında parlayan bir anahtar buldu. Anahtarı çevirince deniz ikiye ayrıldı ve aşağı inen bir merdiven çıktı. Ali merdivenden indi. Aşağıda neler vardı? Çiz. 12 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+41
+],
+[
+"Ok yukarıya gösteriyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+41
+],
+[
+"Her seferinde 1 tane daha ekleniyor. Böylece 5 tane olmalı.",
+40
+],
+[
+"Kaç tane kare var?",
+39
+],
+[
+"Kaç tane yıldız var?",
+39
+],
+[
+"Her seferinde bir tane daha ekleniyor. Böylece 5 tane olmalı.",
+39
+],
+[
+"Her seferinde bir tane daha ekleniyor. Böylece 7 tane olmalı.",
+39
+],
+[
+"Her seferinde 2 tane daha ekleniyor. Böylece 10 tane olmalı.",
+39
+],
+[
+"Dördüncü kutuda ne vardı?",
+39
+],
+[
+"Bayrak yukarıya bakıyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+39
+],
+[
+"Kaç tane yeşil şekil var?",
+38
+],
+[
+"Balık aşağıya bakıyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+38
+],
+[
+"İlk çiftte şekil içi boşalıyor. Aynısını üçüncü şekle yapıyoruz.",
+37
+],
+[
+"Mavi şekilden hemen sonra hangisi vardı?",
+37
+],
+[
+"Kendi elini masaya koy, parmaklarına bakarak çiz. 15 dakikan var.",
+36
+],
+[
+"Okulun bahçesindeki çınar ağacı bir gece konuşmaya başladı. Sabah gelen çocuklara bir dilek hakkı verdi. Sınıfın dileği bütün okulu değiştirdi. Ertesi gün okul nasıl görünüyordu? Çiz. 40 dakikan var. Önce birkaç dakika düşün, sonra çiz. Yalnız kurşun kalem kullan.",
+36
+],
+[
+"Kırmızı şekilden hemen sonra hangisi vardı?",
+36
+],
+[
+"Kaç tane daire var?",
+35
+],
+[
+"Her seferinde bir tane daha ekleniyor. Böylece 4 tane olmalı.",
+35
+],
+[
+"Her seferinde 2 tane daha ekleniyor. Böylece 9 tane olmalı.",
+35
+],
+[
+"Masadaki üç eşyayı yan yana koy; hangisi önde, hangisi arkada, öyle çiz. 12 dakikan var.",
+35
+],
+[
+"Yağmur o kadar çok yağdı ki şehirdeki bütün sokaklar dereye döndü. İnsanlar işe ve okula gitmenin yeni yollarını buldu. Şehir o gün nasıl görünüyordu? Çiz. 25 dakikan var. Önce birkaç dakika düşün, sonra çiz.",
+35
+],
+[
+"Kısa olan ok yukarıya gösteriyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+35
+],
+[
+"Kaç tane turuncu şekil var?",
+34
+],
+[
+"İlk çiftte şekil çeyrek tur dönüyor ve küçülüyor. Aynısını üçüncü şekle yapıyoruz.",
+33
+],
+[
+"Kaç tane mavi şekil var?",
+33
+],
+[
+"Balık yukarıya bakıyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+33
+],
+[
+"C şıkkındaki ezgi başka bir çalgıyla çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+32
+],
+[
+"İlk çiftte şekil aynadaki gibi ters dönüyor ve küçülüyor. Aynısını üçüncü şekle yapıyoruz.",
+32
+],
+[
+"Kaç tane mor şekil var?",
+32
+],
+[
+"Uzun olan ok yukarıya gösteriyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+32
+],
+[
+"Uzun olan balık sola bakıyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+31
+],
+[
+"Kaç tane sarı şekil var?",
+30
+],
+[
+"Kaç tane kalp var?",
+30
+],
+[
+"Her seferinde bir tane daha ekleniyor. Böylece 8 tane olmalı.",
+30
+],
+[
+"Turuncu şekilden hemen sonra hangisi vardı?",
+30
+],
+[
+"Sarı şekilden hemen sonra hangisi vardı?",
+30
+],
+[
+"Ok aşağıya gösteriyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+30
+],
+[
+"Her seferinde 2 tane daha ekleniyor. Böylece 11 tane olmalı.",
+29
+],
+[
+"Yeşil şekilden hemen sonra hangisi vardı?",
+29
+],
+[
+"Her seferinde 1 tane azalıyor. Böylece 8 tane olmalı.",
+28
+],
+[
+"Bayrak aşağıya bakıyordu. Yanlış seçeneklerde başka yöne dönmüş.",
+27
+],
+[
+"Kısa olan ok sağa gösteriyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+27
+],
+[
+"Uzun olan balık yukarıya bakıyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+27
+],
+[
+"Her seferinde 2 tane azalıyor. Böylece 2 tane olmalı.",
+26
+],
+[
+"Mor şekilden hemen sonra hangisi vardı?",
+26
+],
+[
+"Kısa olan balık aşağıya bakıyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+26
+],
+[
+"Kısa olan balık sağa bakıyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+26
+],
+[
+"Uzun olan ok aşağıya gösteriyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+26
+],
+[
+"A şıkkındaki ezgi başka bir çalgıyla çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+25
+],
+[
+"B şıkkındaki ezgi başka bir çalgıyla çalındı. Fark yalnız seslerde değil; hızda, güçte ya da çalış biçiminde de olabilir.",
+25
+],
+[
+"Terazi dengede. 2 daire kaç kare eder?",
+25
+],
+[
+"Her seferinde 2 tane azalıyor. Böylece 1 tane olmalı.",
+25
+],
+[
+"Her seferinde 1 tane azalıyor. Böylece 6 tane olmalı.",
+25
+],
+[
+"Her seferinde 2 tane azalıyor. Böylece 3 tane olmalı.",
+24
+],
+[
+"Kısa olan ok aşağıya gösteriyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+24
+],
+[
+"Kısa olan ok sola gösteriyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+24
+],
+[
+"Konu: Kalabalık bir tren istasyonu. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+23
+],
+[
+"Uzun olan ok sağa gösteriyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+23
+],
+[
+"İlk çiftte şekil küçülüyor ve çeyrek tur dönüyor. Aynısını üçüncü şekle yapıyoruz.",
+22
+],
+[
+"Terazi dengede. 2 daire kaç yıldız eder?",
+22
+],
+[
+"Terazi dengede. 2 yıldız kaç üçgen eder?",
+22
+],
+[
+"Terazi dengede. 2 üçgen kaç kare eder?",
+22
+],
+[
+"Terazi dengede. 2 daire kaç üçgen eder?",
+22
+],
+[
+"Uzun olan balık aşağıya bakıyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+22
+],
+[
+"İlk çiftte şekil küçülüyor ve aynadaki gibi ters dönüyor. Aynısını üçüncü şekle yapıyoruz.",
+21
+],
+[
+"Terazi dengede. 2 kare kaç yıldız eder?",
+21
+],
+[
+"Konu: Bir masal ülkesinin kapısı. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+21
+],
+[
+"Kısa olan balık sola bakıyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+21
+],
+[
+"Kısa olan balık yukarıya bakıyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+21
+],
+[
+"İlk çiftte şekil çeyrek tur dönüyor ve rengi değişiyor. Aynısını üçüncü şekle yapıyoruz.",
+20
+],
+[
+"İlk çiftte şekil sayısı ikiye çıkıyor ve çeyrek tur dönüyor. Aynısını üçüncü şekle yapıyoruz.",
+20
+],
+[
+"Kaç tane kırmızı yıldız var?",
+20
+],
+[
+"Terazi dengede. 2 yıldız kaç daire eder?",
+20
+],
+[
+"Terazi dengede. 2 yıldız kaç kare eder?",
+20
+],
+[
+"Terazi dengede. 2 üçgen kaç daire eder?",
+20
+],
+[
+"Terazi dengede. 2 üçgen kaç yıldız eder?",
+20
+],
+[
+"Konu: Hayvanat bahçesinde bir gün. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+20
+],
+[
+"Konu: Bir orkestrada çalan hayvanlar. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+20
+],
+[
+"Konu: Çiftlikte sabah işleri. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+20
+],
+[
+"Konu: Bulutların üstünde kurulmuş bir şehir. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+20
+],
+[
+"Konu: Kendi icat ettiğin bir hayvan. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+20
+],
+[
+"İlk çiftte şekil aynadaki gibi ters dönüyor ve sayısı ikiye çıkıyor. Aynısını üçüncü şekle yapıyoruz.",
+19
+],
+[
+"İlk çiftte şekil aynadaki gibi ters dönüyor ve rengi değişiyor. Aynısını üçüncü şekle yapıyoruz.",
+19
+],
+[
+"Kaç tane mor kare var?",
+19
+],
+[
+"Kaç tane mavi üçgen var?",
+19
+],
+[
+"Terazi dengede. 2 kare kaç daire eder?",
+19
+],
+[
+"Konu: Rüyanda gördüğün en güzel yer. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+19
+],
+[
+"Konu: Bir gece yarısı oyuncakların canlanması. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+19
+],
+[
+"Konu: Denizde fırtınaya yakalanan bir gemi. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+19
+],
+[
+"Uzun olan balık sağa bakıyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+19
+],
+[
+"İlk çiftte şekil çeyrek tur dönüyor ve sayısı ikiye çıkıyor. Aynısını üçüncü şekle yapıyoruz.",
+18
+],
+[
+"İlk çiftte şekil rengi değişiyor ve küçülüyor. Aynısını üçüncü şekle yapıyoruz.",
+18
+],
+[
+"İlk çiftte şekil sayısı ikiye çıkıyor ve küçülüyor. Aynısını üçüncü şekle yapıyoruz.",
+18
+],
+[
+"Kaç tane mavi daire var?",
+18
+],
+[
+"Terazi dengede. 3 daire kaç üçgen eder?",
+18
+],
+[
+"Konu: Uçabilen bir ev. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+18
+],
+[
+"Konu: Bir orkestrada çalan hayvanlar. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+18
+],
+[
+"Konu: Dev bir ağacın içindeki ev. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+18
+],
+[
+"Konu: Su altındaki gizli şehir. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+18
+],
+[
+"Konu: Bir ejderhanın mağarası. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+18
+],
+[
+"Konu: Su altındaki gizli şehir. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+18
+],
+[
+"İlk çiftte şekil rengi değişiyor ve aynadaki gibi ters dönüyor. Aynısını üçüncü şekle yapıyoruz.",
+17
+],
+[
+"Kaç tane turuncu yıldız var?",
+17
+],
+[
+"Terazi dengede. 3 daire kaç kare eder?",
+17
+],
+[
+"Konu: Bulutların üstünde kurulmuş bir şehir. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+17
+],
+[
+"Konu: Kendi icat ettiğin bir hayvan. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+17
+],
+[
+"Konu: Bir robotla bir günün. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+17
+],
+[
+"Konu: Bir masal ülkesinin kapısı. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+17
+],
+[
+"Konu: Yağmurlu bir günde parkta oynayan çocuklar. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+17
+],
+[
+"İlk çiftte şekil küçülüyor ve rengi değişiyor. Aynısını üçüncü şekle yapıyoruz.",
+16
+],
+[
+"İlk çiftte şekil rengi değişiyor ve sayısı ikiye çıkıyor. Aynısını üçüncü şekle yapıyoruz.",
+16
+],
+[
+"Kaç tane turuncu üçgen var?",
+16
+],
+[
+"Kaç tane sarı kalp var?",
+16
+],
+[
+"Kaç tane sarı daire var?",
+16
+],
+[
+"Terazi dengede. 2 kare kaç üçgen eder?",
+16
+],
+[
+"Her seferinde 2 tane azalıyor. Böylece 4 tane olmalı.",
+16
+],
+[
+"Her seferinde 1 tane daha ekleniyor; boş kutu ortada. Böylece 3 tane olmalı.",
+16
+],
+[
+"Konu: Pazar yerinde bir sabah. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+16
+],
+[
+"Konu: Okul bahçesinde teneffüs. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+16
+],
+[
+"Konu: Bir gece yarısı oyuncakların canlanması. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+16
+],
+[
+"Konu: Okul bahçesinde teneffüs. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+16
+],
+[
+"Konu: Yağmurlu bir günde parkta oynayan çocuklar. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+16
+],
+[
+"Konu: Kendi icat ettiğin bir hayvan. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+16
+],
+[
+"Konu: Gelecekte şehirler nasıl olacak. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+16
+],
+[
+"Konu: Kalabalık bir tren istasyonu. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+16
+],
+[
+"Konu: Rüyanda gördüğün en güzel yer. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+16
+],
+[
+"Konu: Hayvanat bahçesinde bir gün. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+16
+],
+[
+"Konu: Karlı bir günde köyde yaşam. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+16
+],
+[
+"Uzun olan ok sola gösteriyordu. Hem yönü hem de uzun mu kısa mı olduğu doğru olmalı.",
+16
+],
+[
+"Kaç tane kırmızı daire var?",
+15
+],
+[
+"Kaç tane kırmızı üçgen var?",
+15
+],
+[
+"Kaç tane sarı üçgen var?",
+15
+],
+[
+"Terazi dengede. 3 kare kaç daire eder?",
+15
+],
+[
+"Her seferinde 1 tane azalıyor. Böylece 7 tane olmalı.",
+15
+],
+[
+"Konu: Bir sirk gösterisi. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+15
+],
+[
+"Konu: Denizde fırtınaya yakalanan bir gemi. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+15
+],
+[
+"Konu: Kalabalık bir tren istasyonu. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+15
+],
+[
+"Konu: Uzay gemisiyle yolculuk. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+15
+],
+[
+"Konu: Uçabilen bir ev. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+15
+],
+[
+"Konu: Gelecekte şehirler nasıl olacak. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+15
+],
+[
+"Konu: Ormanda kaybolan bir oyuncak. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+15
+],
+[
+"İlk çiftte şekil sayısı ikiye çıkıyor ve aynadaki gibi ters dönüyor. Aynısını üçüncü şekle yapıyoruz.",
+14
+],
+[
+"Her seferinde 1 tane azalıyor. Böylece 5 tane olmalı.",
+14
+],
+[
+"Her seferinde 1 tane daha ekleniyor; boş kutu ortada. Böylece 5 tane olmalı.",
+14
+],
+[
+"Konu: Gelecekte şehirler nasıl olacak. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+14
+],
+[
+"Konu: Ailecek pikniğe gidiyoruz. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+14
+],
+[
+"Konu: Kar topu savaşı. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+14
+],
+[
+"Konu: Bir ejderhanın mağarası. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+14
+],
+[
+"Konu: Çiftlikte sabah işleri. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+14
+],
+[
+"Konu: Denizin altında bir doğum günü partisi. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+14
+],
+[
+"Konu: Hayvanat bahçesinde bir gün. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+14
+],
+[
+"Konu: Çiftlikte sabah işleri. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+14
+],
+[
+"Beşinci kutuda ne vardı?",
+14
+],
+[
+"İlk çiftte şekil rengi değişiyor ve çeyrek tur dönüyor. Aynısını üçüncü şekle yapıyoruz.",
+13
+],
+[
+"İlk çiftte şekil sayısı ikiye çıkıyor ve rengi değişiyor. Aynısını üçüncü şekle yapıyoruz.",
+13
+],
+[
+"Kaç tane yeşil kalp var?",
+13
+],
+[
+"Kaç tane turuncu daire var?",
+13
+],
+[
+"Kaç tane turuncu kalp var?",
+13
+],
+[
+"Kaç tane mavi kare var?",
+13
+],
+[
+"Kaç tane kırmızı kalp var?",
+13
+],
+[
+"Kaç tane yeşil yıldız var?",
+13
+],
+[
+"Kaç tane mor daire var?",
+13
+],
+[
+"Terazi dengede. 3 yıldız kaç üçgen eder?",
+13
+],
+[
+"Terazi dengede. 3 yıldız kaç kare eder?",
+13
+],
+[
+"Terazi dengede. 3 kare kaç yıldız eder?",
+13
+],
+[
+"Her seferinde 1 tane daha ekleniyor; boş kutu ortada. Böylece 4 tane olmalı.",
+13
+],
+[
+"Konu: Denizde fırtınaya yakalanan bir gemi. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+13
+],
+[
+"Konu: Ay'da piknik. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+13
+],
+[
+"Konu: Karlı bir günde köyde yaşam. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+13
+],
+[
+"Konu: Bir sirk gösterisi. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+13
+],
+[
+"Konu: Uzay gemisiyle yolculuk. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+13
+],
+[
+"Konu: Uçabilen bir ev. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+13
+],
+[
+"Konu: Ormanda kaybolan bir oyuncak. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+13
+],
+[
+"Konu: Dev bir ağacın içindeki ev. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+13
+],
+[
+"Konu: Ailecek pikniğe gidiyoruz. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+13
+],
+[
+"Konu: Pazar yerinde bir sabah. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+13
+],
+[
+"Konu: Ay'da piknik. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+13
+],
+[
+"Konu: Okul bahçesinde teneffüs. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+13
+],
+[
+"Konu: Ailecek pikniğe gidiyoruz. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+13
+],
+[
+"Konu: Bir ejderhanın mağarası. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+13
+],
+[
+"Kaç tane kırmızı kare var?",
+12
+],
+[
+"Kaç tane sarı kare var?",
+12
+],
+[
+"Kaç tane mor kalp var?",
+12
+],
+[
+"Kaç tane turuncu kare var?",
+12
+],
+[
+"Kaç tane sarı yıldız var?",
+12
+],
+[
+"Terazi dengede. 3 kare kaç üçgen eder?",
+12
+],
+[
+"Terazi dengede. 3 daire kaç yıldız eder?",
+12
+],
+[
+"Her seferinde 2 tane daha ekleniyor; boş kutu ortada. Böylece 5 tane olmalı.",
+12
+],
+[
+"Her seferinde 2 tane daha ekleniyor; boş kutu ortada. Böylece 7 tane olmalı.",
+12
+],
+[
+"Konu: Bayram sabahı sokağımız. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+12
+],
+[
+"Konu: Bayram sabahı sokağımız. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+12
+],
+[
+"Konu: Bayram sabahı sokağımız. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+12
+],
+[
+"Konu: Kar topu savaşı. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+12
+],
+[
+"Konu: Bir robotla bir günün. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+12
+],
+[
+"Konu: Denizin altında bir doğum günü partisi. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+12
+],
+[
+"Altıncı kutuda ne vardı?",
+12
+],
+[
+"Terazi dengede. 3 üçgen kaç yıldız eder?",
+11
+],
+[
+"Konu: Yağmurlu bir günde parkta oynayan çocuklar. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+11
+],
+[
+"Konu: Bir sirk gösterisi. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+11
+],
+[
+"Konu: Ay'da piknik. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+11
+],
+[
+"İlk çiftte şekil küçülüyor ve sayısı ikiye çıkıyor. Aynısını üçüncü şekle yapıyoruz.",
+10
+],
+[
+"İlk çiftte şekil içi boşalıyor ve sayısı ikiye çıkıyor. Aynısını üçüncü şekle yapıyoruz.",
+10
+],
+[
+"Kaç tane mor yıldız var?",
+10
+],
+[
+"Kaç tane mavi yıldız var?",
+10
+],
+[
+"Kaç tane yeşil kare var?",
+10
+],
+[
+"Kaç tane yeşil üçgen var?",
+10
+],
+[
+"Kaç tane mor üçgen var?",
+10
+],
+[
+"Terazi dengede. 3 yıldız kaç daire eder?",
+10
+],
+[
+"Terazi dengede. 3 üçgen kaç kare eder?",
+10
+],
+[
+"Konu: Ormanda kaybolan bir oyuncak. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+10
+],
+[
+"Konu: Rüyanda gördüğün en güzel yer. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+10
+],
+[
+"Konu: Bir robotla bir günün. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+10
+],
+[
+"Konu: Bir masal ülkesinin kapısı. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+10
+],
+[
+"Konu: Bir orkestrada çalan hayvanlar. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+10
+],
+[
+"Konu: Bulutların üstünde kurulmuş bir şehir. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+10
+],
+[
+"Konu: Pazar yerinde bir sabah. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+10
+],
+[
+"Her seferinde 2 tane daha ekleniyor; boş kutu ortada. Böylece 6 tane olmalı.",
+9
+],
+[
+"Konu: Bir gece yarısı oyuncakların canlanması. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+9
+],
+[
+"Konu: Denizin altında bir doğum günü partisi. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+9
+],
+[
+"Konu: Dev bir ağacın içindeki ev. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 20 dakikan var.",
+9
+],
+[
+"İlk çiftte şekil çeyrek tur dönüyor ve içi boşalıyor. Aynısını üçüncü şekle yapıyoruz.",
+8
+],
+[
+"İlk çiftte şekil küçülüyor ve içi boşalıyor. Aynısını üçüncü şekle yapıyoruz.",
+8
+],
+[
+"Konu: Uzay gemisiyle yolculuk. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+8
+],
+[
+"Konu: Karlı bir günde köyde yaşam. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+8
+],
+[
+"İlk çiftte şekil içi boşalıyor ve rengi değişiyor. Aynısını üçüncü şekle yapıyoruz.",
+7
+],
+[
+"Kaç tane yeşil daire var?",
+7
+],
+[
+"Terazi dengede. 3 üçgen kaç daire eder?",
+7
+],
+[
+"Konu: Su altındaki gizli şehir. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 8 dakikan var.",
+7
+],
+[
+"İlk çiftte şekil içi boşalıyor ve küçülüyor. Aynısını üçüncü şekle yapıyoruz.",
+6
+],
+[
+"Kaç tane mavi kalp var?",
+6
+],
+[
+"Konu: Kar topu savaşı. Aklına gelen ilk şeyi değil, en ilginç olanı çiz. 12 dakikan var.",
+6
+],
+[
+"İlk çiftte şekil aynadaki gibi ters dönüyor ve içi boşalıyor. Aynısını üçüncü şekle yapıyoruz.",
+5
+],
+[
+"İlk çiftte şekil içi boşalıyor ve aynadaki gibi ters dönüyor. Aynısını üçüncü şekle yapıyoruz.",
+5
+],
+[
+"İlk çiftte şekil içi boşalıyor ve çeyrek tur dönüyor. Aynısını üçüncü şekle yapıyoruz.",
+5
+],
+[
+"İlk çiftte şekil rengi değişiyor ve içi boşalıyor. Aynısını üçüncü şekle yapıyoruz.",
+4
+],
+[
+"İlk çiftte şekil sayısı ikiye çıkıyor ve içi boşalıyor. Aynısını üçüncü şekle yapıyoruz.",
+3
+]
+]

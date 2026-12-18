@@ -9,6 +9,7 @@ adb shell wm density 200
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1
 adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell pm grant $PKG android.permission.RECORD_AUDIO || true  # izin penceresi çıkmasın; WebView izin zinciri sınanır
 adb logcat -c
 adb shell am start -n $PKG/.AnaEkran
 sleep 20
@@ -54,6 +55,10 @@ adb logcat -d > ekran/logcat.txt
 adb shell dumpsys activity activities | grep -i "mResumedActivity" > ekran/etkinlik.txt || true
 echo "--- konsol ---"; cat ekran/konsol.txt | tail -40
 grep -q 'HAZIR .*bs.*true' ekran/konsol.txt || { echo "UYGULAMA YÜKLENMEDİ (HAZIR satırı yok)"; exit 1; }
+grep -q 'KAYIT ok' ekran/konsol.txt || { echo "KAYITLI SES ÇÖZÜLEMEDİ"; grep 'KAYIT' ekran/konsol.txt; exit 1; }
+grep 'KAYIT' ekran/konsol.txt | head -1
+grep 'MIK ' ekran/konsol.txt | head -3 || echo "MIK satırı yok"
+if grep -qE "MIK hata (NotAllowed|Security|PermissionDenied)" ekran/konsol.txt; then echo "MİKROFON İZNİ WebView'e GEÇMEDİ"; exit 1; fi
 [ "$HATA" = 0 ] || { echo "EKRAN BEKLENDİĞİ GİBİ DEĞİŞMEDİ"; exit 1; }
 if grep -q "FATAL EXCEPTION" ekran/logcat.txt; then echo "UYGULAMA ÇÖKTÜ"; grep -A20 "FATAL EXCEPTION" ekran/logcat.txt; exit 1; fi
 if grep -qE "ERROR .*(Uncaught|TypeError|ReferenceError|SyntaxError)" ekran/konsol.txt; then echo "JS HATASI"; exit 1; fi

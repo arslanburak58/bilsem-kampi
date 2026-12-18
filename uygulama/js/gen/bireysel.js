@@ -58,101 +58,214 @@
     return BS.svg(white.length * W, 92, body, 'kb');
   }
 
-  /** Şarkı söyleme görevi: stimulus çalar, mikrofonla dinler, değerlendirir.
-      o = {targets:[midi], mode:'tek'|'kume'|'ezgi'|'sarki', play:(A)=>Promise, maxSec, praise} */
+  /* Koçluk cümleleri sabit tutulur: doğal sesle önceden kaydedilir (araclar/liste_sec.py SABIT listesinde). */
+  const KOC = {
+    duyamadim: 'Sesini duyamadım. Biraz daha yüksek sesle, tableti yakına alarak dene.',
+    ince: 'Biraz daha "ince" söyle. Bir daha dinle.',
+    kalin: 'Biraz daha "kalın" söyle. Bir daha dinle.',
+    yakinInce: 'Çok yaklaştın! Biraz daha "ince" söyle. Bir daha dinle.',
+    yakinKalin: 'Çok yaklaştın! Biraz daha "kalın" söyle. Bir daha dinle.',
+    basInce: 'Biraz daha "ince" başla. Sesi bir daha dinle.',
+    basKalin: 'Biraz daha "kalın" başla. Sesi bir daha dinle.',
+    kalinYok: '"Kalın" sesi bulamadın. Bir daha dinle.',
+    inceYok: '"İnce" sesi bulamadın. Bir daha dinle.',
+    ortaYok: '"Ortadaki" sesi bulamadın. Bir daha dinle.',
+    sesYok: 'Sesleri tam bulamadın. Bir daha dinle.',
+    ezgiYok: 'Ezginin bazı seslerini bulamadın. Bir daha dinle.',
+    ipucu: 'Bulamadığın ses bu. İyi dinle.',
+    bitti1: 'Bu sefer tam bulamadık. Doğru ses klavyede sarı renkte.',
+    bittiN: 'Bu sefer tam bulamadık. Doğru sesler klavyede sarı renkte.',
+    sarkiOk: 'Şarkıya doğru sesten başladın!',
+    tamIlk: 'Tam isabet! Sesi doğru söyledin.',
+    tamSonra: 'Şimdi buldun! Tam isabet.'
+  };
+  const DENEME = 3; // bir görevde en çok kaç kez söyler (koçlukla)
+  const bekle = ms => new Promise(r => setTimeout(r, ms));
+  const fark = d => Math.abs(d) <= 0.6 ? 'tam' : `${Math.abs(d).toFixed(1).replace('.', ',')} yarım ses ${d < 0 ? 'kalın' : 'ince'}`;
+
+  /** Şarkı söyleme görevi: uyaranı çalar, mikrofonla dinler, değerlendirir. Yanlışsa yönünü söyleyip
+      ("biraz daha ince/kalın") uyaranı yeniden çalar ve yeniden dinler (en çok DENEME kez).
+      Mikrofon açılamazsa nedenini söyler, izin düğmesi ve veli değerlendirmesi sunar.
+      o = {targets:[midi], mode:'tek'|'kume'|'ezgi'|'sarki', play:(A)=>Promise, maxSec} */
   function singTask(o) {
     return async (box, api) => {
       box.innerHTML = `<div class="sing">
         <div class="row"><div class="spk" data-k="s">${SPK}<span>Dinle</span></div></div>
-        <canvas class="trace" height="200"></canvas>
+        <div class="tracewrap"><canvas class="trace" height="200"></canvas><div class="okyon" hidden></div><div class="mikrozet" hidden>🎤</div></div>
         <p class="sstat">Önce dikkatle dinle…</p>
         <div class="btnrow sbtns"></div>
         <div class="skb"></div>
       </div>`;
+      const T = o.targets;
       const cv = box.querySelector('.trace'), st = box.querySelector('.sstat'), btns = box.querySelector('.sbtns');
+      const okyon = box.querySelector('.okyon'), mikrozet = box.querySelector('.mikrozet');
       const W = cv.width = Math.min(box.clientWidth || 800, 900) * 2, H = cv.height = 400;
       cv.style.width = W / 2 + 'px'; cv.style.height = H / 2 + 'px';
       const g = cv.getContext('2d');
-      const lo = Math.min(...o.targets) - 6, hi = Math.max(...o.targets) + 6;
+      const lo = Math.min(...T) - 6, hi = Math.max(...T) + 6;
       const fold = m => { while (m < lo - 1) m += 12; while (m > hi + 1) m -= 12; return m; };
       const y = m => H - 20 - (Math.max(lo, Math.min(hi, m)) - lo) * (H - 40) / (hi - lo);
-      let frames = [], t0 = 0, done = false;
+      let frames = [], t0 = 0, done = false, deneme = 0, sessiz = 0, kayitNo = 0, son = null;
+      const gecmis = [];
+      const alive = () => !done && box.isConnected;
+
       function draw() {
         g.clearRect(0, 0, W, H); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-        o.targets.forEach(m => { g.fillStyle = '#ffe9a8'; g.fillRect(0, y(m) - 10, W, 20); g.fillStyle = '#8a6a00'; g.font = 'bold 22px Nunito, sans-serif'; g.fillText(A.name(m), 8, y(m) + 8); });
+        T.forEach(m => { g.fillStyle = '#ffe9a8'; g.fillRect(0, y(m) - 10, W, 20); g.fillStyle = '#8a6a00'; g.font = 'bold 22px Nunito, sans-serif'; g.fillText(A.name(m), 8, y(m) + 8); });
         const span = Math.max(o.maxSec, 3);
-        frames.forEach(f => { if (f.m == null) return; const fm = fold(f.m), ok = o.targets.some(t => Math.abs(fm - t) < 0.6); g.fillStyle = ok ? '#2b9348' : '#fb8500'; g.beginPath(); g.arc(60 + (f.t / span) * (W - 80), y(fm), 6, 0, 7); g.fill(); });
+        frames.forEach(f => { if (f.m == null) return; const fm = fold(f.m), ok = T.some(t => Math.abs(fm - t) < 0.6); g.fillStyle = ok ? '#2b9348' : '#fb8500'; g.beginPath(); g.arc(60 + (f.t / span) * (W - 80), y(fm), 6, 0, 7); g.fill(); });
+        // Yanlış tek seste: söylenen yerden hedefe büyük ok
+        if (son && !son.ok && son.from != null) {
+          const x = Math.round(W * 0.6), y1 = y(son.from), y2 = y(T[0]), yon = y2 < y1 ? -1 : 1;
+          g.strokeStyle = '#e85d04'; g.fillStyle = '#e85d04'; g.lineWidth = 10; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(x, y1); g.lineTo(x, y2 - yon * 18); g.stroke();
+          g.beginPath(); g.moveTo(x - 24, y2 - yon * 26); g.lineTo(x + 24, y2 - yon * 26); g.lineTo(x, y2 + yon * 6); g.closePath(); g.fill();
+          g.beginPath(); g.arc(x, y1, 12, 0, 7); g.fill();
+        }
       }
       draw();
       const mark = k => box.querySelectorAll('[data-k]').forEach(el => el.classList.toggle('on', String(el.dataset.k) === String(k)));
       async function stim() { mark('s'); await o.play(A); mark(null); }
-      const judge = (txt) => {
-        btns.innerHTML = `<button class="bigbtn" data-v="1">Doğru söyledi ✓</button><button class="bigbtn alt" data-v="0">Tam olmadı</button>`;
-        BS.yazi.goster(st, txt);
-        btns.querySelectorAll('button').forEach(b => b.onclick = () => finish(b.dataset.v === '1', b.dataset.v === '1' ? 'Veli değerlendirmesi: doğru.' : 'Veli değerlendirmesi: bir daha deneyelim.'));
-      };
+      function yonGoster(v) {
+        okyon.hidden = !v || v.ok || !v.yon;
+        if (!okyon.hidden) { okyon.className = 'okyon ' + (v.yon > 0 ? 'yukari' : 'asagi'); okyon.innerHTML = v.yon > 0 ? '⬆<b>ince</b>' : '<b>kalın</b>⬇'; }
+      }
       function finish(ok, note) {
         if (done) return; done = true;
-        box.querySelector('.skb').innerHTML = keyboard(o.targets) + `<p class="small">Çalınan ses${o.targets.length > 1 ? 'ler' : ''}: ${o.targets.map(A.name).join(', ')}</p>`;
+        A.micStop(); mikrozet.hidden = true; BS.yazi.goster(st, note);
+        box.querySelector('.skb').innerHTML = keyboard(T) + `<p class="small">Çalınan ses${T.length > 1 ? 'ler' : ''}: ${T.map(A.name).join(', ')}</p>`;
         btns.innerHTML = '';
-        api.done({ ok, note });
+        api.done({ ok, note, veli: gecmis.join(' · ') });
       }
+      async function soyle(metin) { BS.yazi.goster(st, metin); await A.say(metin, { el: st }); }
+
+      /** Söylenen notaları hedefle karşılaştırır: {ok, koc, yon, from, eksik, veli} */
+      function degerlendir(segs) {
+        const S = segs.map(s => s.m), off = octaveFit(S, T), Sf = S.map(s => s + off);
+        if (o.mode === 'tek' || o.mode === 'sarki') {
+          const t = T[0], s = o.mode === 'tek' ? Sf.reduce((a, x) => Math.abs(x - t) < Math.abs(a - t) ? x : a, Sf[0]) : Sf[0], d = s - t;
+          const ok = Math.abs(d) <= (o.mode === 'tek' ? 0.6 : 0.8);
+          const koc = o.mode === 'sarki' ? (d < 0 ? KOC.basInce : KOC.basKalin)
+            : Math.abs(d) <= 1.3 ? (d < 0 ? KOC.yakinInce : KOC.yakinKalin) : (d < 0 ? KOC.ince : KOC.kalin);
+          return { ok, koc, yon: ok ? 0 : d < 0 ? 1 : -1, from: s, veli: `hedef ${A.name(t)}, söylediği ${fark(d)}` };
+        }
+        if (o.mode === 'kume') {
+          const hit = T.map(t => Sf.some(s => Math.abs(s - t) <= 0.75)), eksik = T.filter((t, i) => !hit[i]);
+          const i = eksik.length === 1 ? T.indexOf(eksik[0]) : -1;
+          const koc = i === 0 ? KOC.kalinYok : i === T.length - 1 ? KOC.inceYok : i > 0 ? KOC.ortaYok : KOC.sesYok;
+          return { ok: !eksik.length, koc, eksik, veli: `${T.length} sesten ${T.length - eksik.length} doğru (${T.map((t, k) => A.name(t) + (hit[k] ? '✓' : '✗')).join(' ')})` };
+        }
+        const c = alignCount(Sf, T);
+        return { ok: c / T.length >= 0.75 && Sf.length <= T.length + 3, koc: KOC.ezgiYok, veli: `${T.length} sesten ${c} doğru` };
+      }
+
+      function micHata(e) {
+        const ad = (e && e.name) || 'Hata', izin = /NotAllowed|Security|PermissionDenied/.test(ad), android = !!window.AndroidApp;
+        let neden = 'Mikrofon açılamadı.';
+        if (izin) neden = android ? 'Mikrofon izni kapalı. "Mikrofon iznini aç" düğmesine basın, İzinler bölümünden mikrofona izin verin, sonra geri dönün.'
+          : 'Tarayıcı mikrofona izin vermedi. Adres çubuğundaki kilit simgesinden mikrofona izin verin. Claude içinden açıldıysa mikrofon çalışmaz; tabletteki uygulamayı kullanın.';
+        else if (/NotFound|Overconstrained/.test(ad)) neden = 'Bu cihazda mikrofon bulunamadı.';
+        else if (/NotReadable|Abort/.test(ad)) neden = 'Mikrofonu başka bir uygulama kullanıyor olabilir. Onu kapatıp tekrar deneyin.';
+        gecmis.push(`mikrofon açılamadı (${ad})`);
+        mikrozet.hidden = true;
+        BS.yazi.goster(st, neden + ' Şimdilik çocuğunuz söylesin, siz değerlendirin.');
+        btns.innerHTML = (izin && android && window.AndroidApp.uygulamaAyarlari ? '<button class="bigbtn alt" data-v="ayar">Mikrofon iznini aç</button>' : '') +
+          '<button class="bigbtn alt" data-v="tekrar">Mikrofonu tekrar dene</button><button class="bigbtn" data-v="1">Doğru söyledi ✓</button><button class="bigbtn alt" data-v="0">Tam olmadı</button>';
+        btns.querySelectorAll('button').forEach(b => b.onclick = () => {
+          const v = b.dataset.v;
+          if (v === 'ayar') { try { window.AndroidApp.uygulamaAyarlari(); } catch (x) { } return; }
+          if (v === 'tekrar') return again();
+          gecmis.push('veli değerlendirdi');
+          finish(v === '1', v === '1' ? 'Veli değerlendirmesi: doğru.' : 'Veli değerlendirmesi: bir daha deneyelim.');
+        });
+      }
+      function veliKarar(txt) {
+        BS.yazi.goster(st, txt);
+        btns.innerHTML = `<button class="bigbtn" data-v="1">Doğru söyledi ✓</button><button class="bigbtn alt" data-v="0">Tam olmadı</button>`;
+        btns.querySelectorAll('button').forEach(b => b.onclick = () => { gecmis.push('veli değerlendirdi (mikrofon yok)'); finish(b.dataset.v === '1', b.dataset.v === '1' ? 'Veli değerlendirmesi: doğru.' : 'Veli değerlendirmesi: bir daha deneyelim.'); });
+      }
+
       async function record() {
+        if (!alive()) return;
+        const no = ++kayitNo;
         btns.innerHTML = '<button class="bigbtn alt" id="sStop">Bitirdim</button>';
-        BS.yazi.goster(st, o.mode === 'sarki' ? 'Şimdi şarkıyı bu sesten başlayarak söyle!' : 'Şimdi sen söyle: "naaa"');
-        frames = []; t0 = performance.now();
+        BS.yazi.goster(st, o.mode === 'sarki' ? 'Şimdi şarkıyı bu sesten başlayarak söyle!' : o.mode === 'ezgi' ? 'Şimdi sen söyle: "na na"' : o.mode === 'kume' ? 'Şimdi sesleri tek tek söyle: "na", "na"' : 'Şimdi sen söyle: "naaa"');
+        frames = []; t0 = performance.now(); son = null; yonGoster(null); draw();
         let voicedAt = 0, lastVoice = 0, stopped = false;
-        const stop = () => { if (stopped) return; stopped = true; A.micStop(); analyse(); };
+        const stop = () => { if (stopped || no !== kayitNo) return; stopped = true; A.micStop(); mikrozet.hidden = true; analyse(); };
         box.querySelector('#sStop').onclick = stop;
         try {
           await A.micStart((m, rms) => {
+            if (no !== kayitNo || !box.isConnected) { A.micStop(); return; }
             const t = (performance.now() - t0) / 1000;
             frames.push({ t, m }); if (m != null) { if (!voicedAt) voicedAt = t; lastVoice = t; }
             draw();
             if (t > o.maxSec || (voicedAt && t - lastVoice > 1.4 && o.mode !== 'sarki')) stop();
           });
-        } catch (e) { stopped = true; judge('Mikrofon açılamadı. Çocuğunuz söylesin, siz değerlendirin.'); }
+          mikrozet.hidden = false;
+        } catch (e) { stopped = true; if (no === kayitNo) micHata(e); }
       }
-      function analyse() {
+
+      async function analyse() {
+        if (!alive()) return;
         const segs = segments(frames).filter(s => s.t1 - s.t0 >= (o.mode === 'tek' ? 0.3 : 0.18));
-        if (!segs.length) { BS.yazi.goster(st, 'Sesini duyamadım. Biraz daha yüksek sesle, tableti yakına alarak dene.'); return retry(); }
-        const S = segs.map(s => s.m), off = octaveFit(S, o.targets), Sf = S.map(s => s + off);
-        let ok = false, msg = '';
-        if (o.mode === 'tek') {
-          const best = Sf.reduce((a, s) => Math.abs(s - o.targets[0]) < Math.abs(a - o.targets[0]) ? s : a, Sf[0]), d = best - o.targets[0];
-          ok = Math.abs(d) <= 0.6;
-          msg = ok ? 'Tam isabet! Sesi doğru söyledin.' : Math.abs(d) <= 1.3 ? `Çok yaklaştın, biraz daha ${d < 0 ? 'ince' : 'kalın'} söylemelisin.` : `Söylediğin ses biraz daha ${d < 0 ? 'kalındı' : 'inceydi'}. Önce içinden mırıldanıp sesi bulmayı dene.`;
-        } else if (o.mode === 'kume') {
-          const hit = o.targets.filter(t => Sf.some(s => Math.abs(s - t) <= 0.75)).length;
-          ok = hit === o.targets.length;
-          const order = Sf.filter(s => o.targets.some(t => Math.abs(s - t) <= .75));
-          const lowFirst = order.length > 1 && order[0] <= order[order.length - 1];
-          msg = ok ? `Harika! ${o.targets.length} sesi de buldun.${lowFirst ? '' : ' İpucu: önce kalın sesi söylemek daha kolaydır.'}` : `${o.targets.length} sesten ${hit} tanesini doğru söyledin. Önce en kalın sesi bul, sonra yukarı çık.`;
-        } else if (o.mode === 'ezgi') {
-          const c = alignCount(Sf, o.targets);
-          ok = c / o.targets.length >= 0.75 && Sf.length <= o.targets.length + 3;
-          msg = ok ? `Süper! ${o.targets.length} sesten ${c} tanesini doğru söyledin.` : `${o.targets.length} sesten ${c} tanesi doğruydu. Ezgiyi yarıda bırakma, hatırladığın kadar sonuna kadar söyle.`;
-        } else {
-          const first = Sf[0], d = first - o.targets[0];
-          ok = Math.abs(d) <= 0.8;
-          msg = (ok ? 'Şarkıya doğru sesten başladın. ' : `Şarkıya verilen sesten biraz ${d < 0 ? 'kalın' : 'ince'} başladın. `) + 'Şarkının geri kalanını siz dinleyerek değerlendirin.';
-          BS.yazi.goster(st, msg); draw();
-          btns.innerHTML = `<button class="bigbtn" data-v="1">Tonu korudu ✓</button><button class="bigbtn alt" data-v="0">Kaydı</button><button class="bigbtn alt" data-v="r">Bir daha</button>`;
-          btns.querySelectorAll('button').forEach(b => b.onclick = () => b.dataset.v === 'r' ? again() : finish(b.dataset.v === '1' && ok, msg));
+        if (!segs.length) {
+          sessiz++;
+          btns.innerHTML = `<button class="bigbtn" id="sAgain">Tekrar dene</button><button class="bigbtn alt" id="sSkip">Geç</button>`;
+          box.querySelector('#sAgain').onclick = again;
+          box.querySelector('#sSkip').onclick = () => { gecmis.push('ses duyulmadı'); finish(false, 'Bir dahaki sefere daha yüksek sesle söyleyelim.'); };
+          await soyle(KOC.duyamadim);
           return;
         }
-        BS.yazi.goster(st, msg); draw();
-        btns.innerHTML = `<button class="bigbtn" id="sOk">Tamam</button><button class="bigbtn alt" id="sAgain">Bir daha dene</button>`;
-        box.querySelector('#sOk').onclick = () => finish(ok, msg);
-        box.querySelector('#sAgain').onclick = again;
+        deneme++;
+        const v = son = degerlendir(segs);
+        gecmis.push(`${deneme}. deneme: ${v.veli}`);
+        draw(); yonGoster(v);
+        if (o.mode === 'sarki' && (v.ok || deneme >= DENEME)) return sarkiSonu(v);
+        if (v.ok) return finish(true, deneme === 1 ? KOC.tamIlk : KOC.tamSonra);
+        if (deneme >= DENEME) {
+          return finish(false, T.length > 1 ? KOC.bittiN : KOC.bitti1);
+        }
+        // Koçluk: yönü söyle, uyaranı yeniden çal, yeniden dinle
+        btns.innerHTML = `<button class="bigbtn alt" id="sSkip">Geç</button>`;
+        box.querySelector('#sSkip').onclick = () => { A.hush(); finish(false, T.length > 1 ? KOC.bittiN : KOC.bitti1); };
+        await soyle(v.koc);
+        if (!alive()) return;
+        if (deneme === DENEME - 1 && v.eksik && v.eksik.length && v.eksik.length < T.length) {
+          await soyle(KOC.ipucu);
+          if (!alive()) return;
+          mark('s'); await A.melody(v.eksik, 1.1); mark(null);
+          await bekle(400);
+        }
+        if (!alive()) return;
+        await stim(); await bekle(250);
+        if (alive()) record();
       }
-      function retry() { btns.innerHTML = `<button class="bigbtn" id="sAgain">Tekrar dene</button><button class="bigbtn alt" id="sSkip">Geç</button>`; box.querySelector('#sAgain').onclick = again; box.querySelector('#sSkip').onclick = () => finish(false, 'Bir dahaki sefere daha yüksek sesle söyleyelim.'); }
-      async function again() { btns.innerHTML = ''; BS.yazi.goster(st, 'Tekrar dinle…'); await stim(); await A.wait(300); if (A.micAvailable()) record(); else judge('Şimdi söyle. Sonra veli değerlendirsin.'); }
-      box.querySelector('[data-k="s"]').onclick = async () => { if (!done) { A.micStop(); await stim(); } };
-      await A.wait(200);
+
+      function sarkiSonu(v) {
+        const msg = (v.ok ? KOC.sarkiOk : 'Başlangıç sesi tam olmadı.') + ' Şarkının geri kalanını siz dinleyerek değerlendirin.';
+        BS.yazi.goster(st, msg);
+        if (v.ok) A.say(KOC.sarkiOk);
+        btns.innerHTML = `<button class="bigbtn" data-v="1">Tonu korudu ✓</button><button class="bigbtn alt" data-v="0">Kaydı</button><button class="bigbtn alt" data-v="r">Bir daha</button>`;
+        btns.querySelectorAll('button').forEach(b => b.onclick = () => {
+          if (b.dataset.v === 'r') { deneme = 0; return again(); }
+          gecmis.push(b.dataset.v === '1' ? 'veli: tonu korudu' : 'veli: ton kaydı');
+          finish(b.dataset.v === '1' && v.ok, v.ok ? KOC.sarkiOk : 'Şarkıya verilen sesten başlamayı bir daha deneyelim.');
+        });
+      }
+      async function again() {
+        if (!alive()) return;
+        kayitNo++; A.micStop(); mikrozet.hidden = true; btns.innerHTML = ''; son = null; yonGoster(null); draw();
+        BS.yazi.goster(st, 'Tekrar dinle…'); await stim(); await bekle(300);
+        if (!alive()) return;
+        if (A.micAvailable()) record(); else veliKarar('Şimdi söyle. Sonra veli değerlendirsin.');
+      }
+      box.querySelector('[data-k="s"]').onclick = () => { if (alive()) again(); };
+      await bekle(200);
       await stim();
-      await A.wait(250);
-      if (A.micAvailable()) record(); else judge('Şimdi söyle. Bu ortamda mikrofon kapalı; doğru söyleyip söylemediğini veli işaretlesin.');
+      await bekle(250);
+      if (!alive()) return;
+      if (A.micAvailable()) record(); else veliKarar('Şimdi söyle. Bu ortamda mikrofon kapalı; doğru söyleyip söylemediğini veli işaretlesin.');
     };
   }
 
