@@ -48,11 +48,13 @@ adb reverse tcp:$PORT tcp:$PORT || { echo "OTA: adb reverse olmadı"; exit 1; }
 
 HATA=0
 gunluk() { adb logcat -d -s BilsemWeb:I; }
+sakla() { adb logcat -d -s BilsemWeb:I >> ekran/ota-konsol.txt; adb logcat -d >> ekran/ota-logcat.txt; }
+: > ekran/ota-konsol.txt; : > ekran/ota-logcat.txt
 bekle() { local i; for i in $(seq 1 "$2"); do gunluk | grep -qE "$1" && return 0; sleep 1; done; return 1; }
 olmali() { if bekle "$1" "$2"; then echo "  tamam: $3"; else echo "  OLMADI: $3"; HATA=1; fi; }
 olmamali() { if gunluk | grep -qE "$1"; then echo "  OLMAMALIYDI: $2"; HATA=1; else echo "  tamam: $2"; fi; }
-ac() { adb shell am force-stop $PKG; adb logcat -c; adb shell am start -n $PKG/.AnaEkran > /dev/null; }
-sun() { adb logcat -c; adb shell am start -n $PKG/.AnaEkran --es ota_adres "http://localhost:$PORT/$1/" > /dev/null; }
+ac() { sakla; adb shell am force-stop $PKG; adb logcat -c; adb shell am start -n $PKG/.AnaEkran > /dev/null; }
+sun() { sakla; adb logcat -c; adb shell am start -n $PKG/.AnaEkran --es ota_adres "http://localhost:$PORT/$1/" > /dev/null; }
 
 echo "== 0) temiz açılış (APK içeriği)"
 ac
@@ -96,8 +98,7 @@ sun E
 olmali "ICERIK apk gerekli $E" 60 "yeni APK gerektiği anlaşıldı"
 olmamali "ICERIK hazir $E" "içerik inmedi"
 
-adb logcat -d -s BilsemWeb:I > ekran/ota-konsol.txt
-adb logcat -d > ekran/ota-logcat.txt
+sakla
 if grep -q "FATAL EXCEPTION" ekran/ota-logcat.txt; then echo "UYGULAMA ÇÖKTÜ"; grep -A20 "FATAL EXCEPTION" ekran/ota-logcat.txt; HATA=1; fi
 echo "--- sunucu istekleri ---"; grep -c "GET" "$K/sunucu.log" || true
 [ "$HATA" = 0 ] || { echo "İÇERİK GÜNCELLEME TESTİ GEÇMEDİ"; exit 1; }

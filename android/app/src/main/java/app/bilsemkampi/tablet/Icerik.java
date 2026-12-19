@@ -125,7 +125,7 @@ final class Icerik {
         int aktif = p.getInt("aktif", 0);
         if (aktif != 0 && aktif != p.getInt("saglam", 0)) {
             int d = p.getInt("deneme", 0) + 1;
-            p.edit().putInt("deneme", d).apply();
+            p.edit().putInt("deneme", d).commit();
             if (d > EN_COK_DENEME) reddet(aktif, EN_COK_DENEME + " açılışta sayfa onaylanmadı");
         }
         etkinAyarla();
@@ -135,9 +135,11 @@ final class Icerik {
     synchronized boolean gecis() {
         int hazir = p.getInt("hazir", 0);
         if (hazir == 0) return false;
-        p.edit().putInt("hazir", 0).apply();
-        if (hazir <= Math.max(paketSurum, p.getInt("aktif", 0)) || !klasorGecerli(hazir)) return false;
-        p.edit().putInt("aktif", hazir).putInt("deneme", 0).apply();
+        if (hazir <= Math.max(paketSurum, p.getInt("aktif", 0)) || !klasorGecerli(hazir)) {
+            p.edit().putInt("hazir", 0).commit();
+            return false;
+        }
+        p.edit().putInt("hazir", 0).putInt("aktif", hazir).putInt("deneme", 0).commit();
         Log.i(TAG, "ICERIK gecis " + hazir);
         etkinAyarla();
         return true;
@@ -150,7 +152,7 @@ final class Icerik {
         int aktif = p.getInt("aktif", 0);
         if (aktif == 0 || aktif == p.getInt("saglam", 0)) return false;
         if (iyi) {
-            p.edit().putInt("saglam", aktif).putInt("deneme", 0).apply();
+            p.edit().putInt("saglam", aktif).putInt("deneme", 0).commit();
             Log.i(TAG, "ICERIK saglam " + aktif);
             String hazir = String.valueOf(p.getInt("hazir", 0));
             for (File f : liste(kok)) {
@@ -171,7 +173,7 @@ final class Icerik {
         int saglam = p.getInt("saglam", 0);
         int geri = (saglam != n && saglam > paketSurum && klasorGecerli(saglam)) ? saglam : 0;
         p.edit().putString("red", TextUtils.join(",", red)).putInt("aktif", geri).putInt("deneme", 0)
-                .putString("hata", "içerik " + n + " geri alındı (" + neden + ")").apply();
+                .putString("hata", "içerik " + n + " geri alındı (" + neden + ")").commit();
         Log.i(TAG, "ICERIK geri " + n + " -> " + (geri == 0 ? "paket" : String.valueOf(geri)) + " (" + neden + ")");
         sil(new File(kok, String.valueOf(n)));
     }
@@ -190,7 +192,7 @@ final class Icerik {
             }
             if (e == null) {
                 Log.i(TAG, "ICERIK " + aktif + " kullanılamaz; APK içeriğine dönülüyor");
-                p.edit().putInt("aktif", 0).apply();
+                p.edit().putInt("aktif", 0).commit();
             }
         }
         etkin = e;
@@ -258,7 +260,7 @@ final class Icerik {
                 String m = (e instanceof UnknownHostException || e instanceof java.net.ConnectException
                         || e instanceof java.net.SocketTimeoutException)
                         ? "internete ulaşılamadı" : (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
-                p.edit().putString("hata", m).apply();
+                p.edit().putString("hata", m).commit();
                 Log.i(TAG, "ICERIK hata " + m);
             } finally {
                 calisiyor.set(false);
@@ -278,7 +280,7 @@ final class Icerik {
         if (b.getInt("v") != 1) throw new IOException("bilinmeyen bildirim biçimi");
         final int surum = b.getInt("surum");
         final boolean apk = !paketYerel.equals(b.getString("yerel")) && surum > paketSurum;
-        p.edit().putLong("kontrol", t).putInt("uzak", surum).putBoolean("apk", apk).putString("hata", "").apply();
+        p.edit().putLong("kontrol", t).putInt("uzak", surum).putBoolean("apk", apk).putString("hata", "").commit();
         if (apk) { Log.i(TAG, "ICERIK apk gerekli " + surum); return; }
         synchronized (this) {
             int en = Math.max(paketSurum, Math.max(p.getInt("aktif", 0), p.getInt("hazir", 0)));
@@ -330,7 +332,7 @@ final class Icerik {
         File son = new File(kok, String.valueOf(surum));
         sil(son);
         if (!tmp.renameTo(son)) throw new IOException("klasör taşınamadı");
-        synchronized (this) { p.edit().putInt("hazir", surum).apply(); }
+        synchronized (this) { p.edit().putInt("hazir", surum).commit(); }
         Log.i(TAG, "ICERIK hazir " + surum + " (" + gerek.size() + " dosya APK'dan farklı, " + indi + " indirildi, " + bayt + " bayt)");
     }
 
