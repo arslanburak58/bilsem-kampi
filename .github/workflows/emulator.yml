@@ -1,4 +1,5 @@
-# Yayınlanan son APK'yı Android emülatöründe açar, ekran görüntüsü alır, çökme ve JS hatası arar.
+# Yayınlanan son APK'yı Android emülatöründe açar, ekran görüntüsü alır, çökme ve JS hatası arar;
+# sonra kendiliğinden içerik güncellemesini (indirme, imza, özet, geri dönüş) yerel sunucuyla dener.
 name: Emülatör testi
 on:
   workflow_run:
@@ -23,13 +24,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release download --pattern bilsem-kampi.apk --dir .
       - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ICERIK_IMZA_ANAHTARI: ${{ secrets.ICERIK_IMZA_ANAHTARI }}
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash android/test/duman.sh
+          script: bash android/test/duman.sh && bash android/test/ota.sh
       - if: always()
         uses: actions/upload-artifact@v4
         with:

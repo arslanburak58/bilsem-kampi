@@ -32,6 +32,9 @@ BS.sync = (() => {
   const rid = () => Math.random().toString(36).slice(2, 6);
   const fileTs = t => t.slice(0, 19).replace(/:/g, '-');
   const surum = () => { try { return AND && AND.surum ? String(AND.surum()) : 'web'; } catch (e) { return 'web'; } };
+  const ICERIK = (document.querySelector('meta[name="icerik-surum"]') || {}).content || 'gelistirme';
+  /** Android kabuğundaki kendiliğinden içerik güncellemesinin durumu (eski kabukta null) */
+  const icerikDurum = () => { try { return AND && AND.icerikDurum ? JSON.parse(AND.icerikDurum()) : null; } catch (e) { return null; } };
 
   /* ---------- Oturum taslağı: her cevap anında kalıcı ---------- */
   let draft = load(DRAFT, null);
@@ -57,7 +60,7 @@ BS.sync = (() => {
     const d = draft; draft = null;
     try { localStorage.removeItem(DRAFT); } catch (e) { }
     if (!d.sorular.length) return;
-    d.bitis = stamp(); d.yarim = !!yarim; d.cihaz = cfg.cihaz; d.surum = surum();
+    d.bitis = stamp(); d.yarim = !!yarim; d.cihaz = cfg.cihaz; d.surum = surum(); d.icerik = ICERIK;
     d.n = d.sorular.length; d.ok = d.sorular.filter(x => x.ok).length;
     out.push({ tur: 'oturum', yol: `${cfg.cihaz}/oturum/${d.t.slice(0, 7)}/${fileTs(d.t)}-${rid()}.json`, veri: d });
     saveOut();
@@ -109,7 +112,7 @@ BS.sync = (() => {
     const turler = {};
     BS.reg.forEach(g => { turler[g.id] = { t: g.title, a: g.area, g: g.group, l: g.levels }; });
     const { settings, ...rest } = S;
-    return { v: 1, t: stamp(), cihaz: cfg.cihaz, surum: surum(), ...rest, ayarlar: settings, turler, bekleyen: out.length };
+    return { v: 1, t: stamp(), cihaz: cfg.cihaz, surum: surum(), icerik: ICERIK, ...rest, ayarlar: settings, turler, bekleyen: out.length };
   }
   async function putSnapshot() {
     const path = `${cfg.cihaz}/durum.json`, content = b64(JSON.stringify(snapshot()));
@@ -177,7 +180,8 @@ BS.sync = (() => {
   }
 
   /* ---------- Yeni sürüm kontrolü (günde bir) ---------- */
-  async function surumBak() {
+  async function surumBak() { // yalnız içerik güncellemesi olmayan eski kabuk için; yenisinde bunu Android yapar
+    if (icerikDurum()) return;
     if (!AND || Date.now() - cfg.surumKontrol < 20 * 3600e3) return;
     cfg.surumKontrol = Date.now(); saveCfg();
     try {
@@ -206,13 +210,30 @@ BS.sync = (() => {
       : `<b class="warn">Eşleştirilmedi.</b> Sonuçlar yalnız bu cihazda duruyor (bekleyen: ${bekl}). Mac'te "Tableti eşleştir" ile çıkan kodu okutun.`;
     $('#syncPair').hidden = !!cfg.token; $('#syncOn').hidden = !cfg.token;
     $('#syncScan').hidden = !(AND && AND.qrTara);
-    const v = $('#verState');
-    if (v) v.innerHTML = AND ? `Uygulama sürümü ${BS.esc(surum())}.` + (cfg.yeniSurum ? ` <a href="${APK_URL}" id="apkLink"><b>Yeni sürüm var (${BS.esc(cfg.yeniSurum)}): indir</b></a>` : '') : 'Tarayıcı sürümü (her açılışta güncel).';
+    const v = $('#verState'), id = icerikDurum();
+    if (v && id) {
+      let t = `Uygulama ${BS.esc(surum())} · içerik ${BS.esc(ICERIK)}. `;
+      if (id.apk) t += `<a href="${APK_URL}" id="apkLink"><b>Yeni uygulama sürümü var: indir</b></a> (bu bir kez elle kurulur; ilerleme silinmez).`;
+      else if (id.hazir) t += `<b>Yeni içerik (${+id.hazir}) indi.</b> Uygulama bir dahaki açılışta kendisi geçer.`;
+      else if (id.calisiyor) t += 'Güncelleme denetleniyor...';
+      else t += 'Sorular, sesler ve düzeltmeler internete bağlanınca kendiliğinden iner.';
+      v.innerHTML = t + `<br>Son denetim: ${zaman(id.kontrol)}${id.hata ? ' · ' + BS.esc(id.hata) : ''}`;
+    } else if (v) v.innerHTML = AND ? `Uygulama sürümü ${BS.esc(surum())}.` + (cfg.yeniSurum ? ` <a href="${APK_URL}" id="apkLink"><b>Yeni sürüm var (${BS.esc(cfg.yeniSurum)}): indir</b></a>` : '') : `Tarayıcı sürümü, içerik ${BS.esc(ICERIK)} (her açılışta güncel).`;
+    const ib = $('#icerikBtn');
+    if (ib) {
+      ib.hidden = !id;
+      $('#icerikUygula').hidden = !(id && id.hazir && !id.apk);
+      $('#icerikDenetle').disabled = !!(id && id.calisiyor);
+    }
     const al = $('#apkLink'); if (al && AND && AND.ac) al.onclick = e => { e.preventDefault(); AND.ac(APK_URL); };
   }
   function msg(t) { const m = $('#syncMsg'); if (m) m.textContent = t; }
   function wire() {
     if (!$('#syncState')) return;
+    if ($('#icerikBtn')) {
+      $('#icerikDenetle').onclick = () => { AND.icerikDenetle(); setTimeout(render, 300); };
+      $('#icerikUygula').onclick = () => AND.icerikUygula();
+    }
     $('#syncNow').onclick = async () => { msg('Gönderiliyor...'); await dene(true); msg(cfg.hata ? '' : 'Gönderildi.'); };
     $('#syncScan').onclick = () => { msg('Kamera açılıyor...'); AND.qrTara(); };
     $('#syncPaste').onclick = async () => {
@@ -228,6 +249,7 @@ BS.sync = (() => {
     };
     render();
   }
+  window.__icerik = () => render();
   window.__qrSonuc = async txt => {
     if (!txt) return msg('Kod okunamadı. Kodu yapıştırarak da eşleştirebilirsiniz.');
     msg('Deneniyor...'); const e = await esles(txt); msg(e ? 'Olmadı: ' + e : 'Eşleşti. Sonuçlar artık Mac\'e gidecek.');

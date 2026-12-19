@@ -18,7 +18,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@android:style/Theme.Material.NoActionBar"
-        android:usesCleartextTraffic="false">
+        android:networkSecurityConfig="@xml/ag_guvenligi">
 
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"

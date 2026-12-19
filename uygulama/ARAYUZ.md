@@ -87,3 +87,15 @@ Aynı seviyede yüzlerce farklı soru üretebilmelidir. Hata fırlatırsa uygula
 - Renkler yalnız ayırt edici özellikse kullanılır; renk körlüğü için şekil/doku farkı da olsun.
 - Doğru cevabın konumu rastgele olmalı (`BS.choices` bunu yapar).
 - `explain` her soruda olsun: neden doğru olduğunu çocuğa anlatır gibi.
+
+## Android kabuğu ve kendiliğinden içerik güncellemesi
+
+- `index.html`'deki `<meta name="icerik-surum" content="gelistirme">` kalmalı: derlemede (android/icerik.py)
+  sürüm numarası buraya yazılır; tablet ve Mac paneli içerik sürümünü buradan okur.
+- Tablet her yeni içeriği açtıktan sonra `window.BS && BS.app && BS.yazi` var mı diye bakar. Yoksa içeriği
+  bozuk sayar ve önceki içeriğe döner. Bu adlar değişirse `AnaEkran.HAZIR_JS` de değişmeli.
+- Yeni bir `AndroidApp` işlevine ihtiyaç duyan web kodu, işlev yoksa çalışmaya devam etmeli (eski kabukta
+  `AndroidApp.x` tanımsız olabilir). Android kodu (java, res, manifest, gradle) değişince içerik eski APK'ya
+  inmez; tablette "Yeni uygulama sürümü var" çıkar ve APK bir kez elle kurulur.
+- Köprü: `AndroidApp.icerikDurum()` (JSON: paket, aktif, hazir, uzak, apk, hata, kontrol, calisiyor),
+  `icerikDenetle()`, `icerikUygula()`; değişince `window.__icerik()` çağrılır.

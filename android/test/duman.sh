@@ -45,10 +45,21 @@ adb shell input tap 398 553; sleep 7; foto 2-soru; sleep 5; foto 2b-soru
 degisti 1-ana 2-soru
 adb shell input keyevent KEYCODE_BACK; sleep 3; foto 3-geri
 degisti 2b-soru 3-geri
-adb shell input tap 490 730; sleep 3; foto 4-juri
-degisti 3-geri 4-juri
-adb shell input tap 190 430; sleep 3; foto 5-tek-ses; sleep 6; foto 5b-tek-ses
-degisti 4-juri 5-tek-ses
+onde() { adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | grep -q "$PKG"; }
+juri() {
+  adb shell input tap 490 730; sleep 3; foto 4-juri
+  degisti 3-geri 4-juri
+  adb shell input tap 190 430; sleep 3; foto 5-tek-ses; sleep 6; foto 5b-tek-ses
+  degisti 4-juri 5-tek-ses
+}
+juri
+# Emülatörde Google Play Hizmetleri kendini güncellerken uygulamayı kapatabiliyor (v1.6 testinde oldu): bir kez yeniden dene
+if ! adb logcat -d -s BilsemWeb:I | grep -q 'MIK ' && ! onde; then
+  echo "UYARI: uygulama sistemce kapatılmış; yeniden açılıp jüri görevi bir kez daha deneniyor"
+  adb logcat -d | grep -E "Killing .*$PKG" | tail -2
+  adb shell am start -n $PKG/.AnaEkran; sleep 20; foto 3-geri
+  juri
+fi
 adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input keyevent KEYCODE_BACK; sleep 3; foto 6-ana-donus
 adb logcat -d -s BilsemWeb:I > ekran/konsol.txt
 adb logcat -d > ekran/logcat.txt

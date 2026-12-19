@@ -1,4 +1,6 @@
 # Her gönderimde: web sürümünü GitHub Pages'a koyar, Android APK'yı derleyip "Releases"a ekler.
+# Pages'a imzalı içerik bildirimi (icerik.json + icerik.sig) de gider: tabletteki uygulama yeni içeriği
+# (sorular, sesler, yazılar) buradan kendisi indirir. Android yerel kodu değişmişse yeni APK elle kurulur.
 name: Yayınla
 on:
   push:
@@ -27,9 +29,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: İçerik bildirimini hazırla ve imzala
+        env:
+          ICERIK_IMZA_ANAHTARI: ${{ secrets.ICERIK_IMZA_ANAHTARI }}
+        run: |
+          set -euo pipefail
+          test -n "$ICERIK_IMZA_ANAHTARI" || { echo "ICERIK_IMZA_ANAHTARI gizli değeri yok"; exit 1; }
+          # Java'ya gömülü açık anahtar, depodaki icerik_acik.pem ile aynı olmalı
+          ANAHTAR=$(grep -v -- '-----' android/icerik_acik.pem | tr -d '\n')
+          tr -d '\n' < android/app/src/main/java/app/bilsemkampi/tablet/Icerik.java | sed -E 's/"[[:space:]]*\+[[:space:]]*"//g' | grep -qF "$ANAHTAR" \
+            || { echo "Icerik.java'daki açık anahtar icerik_acik.pem ile aynı değil"; exit 1; }
+          YEREL=$(python3 android/icerik.py yerel android)
+          python3 android/icerik.py hazirla uygulama _site --surum ${{ github.run_number }} --yerel "$YEREL" --site
+          umask 077
+          printf '%s\n' "$ICERIK_IMZA_ANAHTARI" > "$RUNNER_TEMP/k.pem"
+          openssl dgst -sha256 -sign "$RUNNER_TEMP/k.pem" -out "$RUNNER_TEMP/s.der" _site/icerik.json
+          rm -f "$RUNNER_TEMP/k.pem"
+          openssl dgst -sha256 -verify android/icerik_acik.pem -signature "$RUNNER_TEMP/s.der" _site/icerik.json
+          base64 -w0 "$RUNNER_TEMP/s.der" > _site/icerik.sig
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: uygulama
+          path: _site
       - id: dagit
         uses: actions/deploy-pages@v4
 
@@ -46,9 +66,9 @@ jobs:
           gradle-version: '8.11.1'
       - name: Web dosyalarını APK'ya kopyala
         run: |
-          mkdir -p android/app/src/main/assets/www
-          cp -R uygulama/. android/app/src/main/assets/www/
-          rm -f android/app/src/main/assets/www/ARAYUZ.md android/app/src/main/assets/www/sw.js
+          set -euo pipefail
+          YEREL=$(python3 android/icerik.py yerel android)
+          python3 android/icerik.py hazirla uygulama android/app/src/main/assets/www --surum ${{ github.run_number }} --yerel "$YEREL"
       - name: İmza anahtarı
         env:
           IMZA_P12: ${{ secrets.IMZA_P12 }}

@@ -37,6 +37,7 @@ import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.json.JSONTokener;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -46,18 +47,26 @@ import java.util.Set;
 
 /**
  * Bilsem kampı: uygulamanın web dosyalarını (assets/www) çevrimdışı açan tam ekran WebView.
- * Köprü (window.AndroidApp): Türkçe metin okuma, kare kod okutma, mikrofon izni, sürüm, dış bağlantı.
+ * Köprü (window.AndroidApp): Türkçe metin okuma, kare kod okutma, mikrofon izni, sürüm, dış bağlantı,
+ * kendiliğinden içerik güncellemesi (bkz. Icerik).
  */
 public class AnaEkran extends Activity {
     private static final String TAG = "BilsemWeb";
     private static final String ADRES = "https://appassets.androidplatform.net/www/index.html";
     private static final int MIK_IZIN = 7;
+    private static final long GECIS_ARA_MS = 30 * 60000L; // bu kadar arka planda kaldıysa yeni içeriğe geç
+    /** Sayfa hazır mı (içerik güncellemesinin sağlık denetimi de buna bakar: BS.app ve BS.yazi şart). */
+    private static final String HAZIR_JS = "JSON.stringify({bs: !!(window.BS && BS.app && BS.yazi), tur: window.BS && BS.reg ? Object.keys(BS.reg).length : 0, ses: AndroidApp.sesDurumu(), icerik: (document.querySelector('meta[name=icerik-surum]') || {}).content || ''})";
 
     private WebView web;
     private TextToSpeech tts;
     private volatile String sesDurumu = "bekliyor"; // bekliyor | hazir | dil-yok | motor-yok
     private PermissionRequest bekleyenIzin;
     private ConnectivityManager.NetworkCallback agDinleyici;
+    private Icerik icerik;
+    private long durduAn = 0;
+    private boolean ilkAcilis = true;
+    private boolean testZorla = false;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -65,8 +74,12 @@ public class AnaEkran extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
+        icerik = new Icerik(this, () -> js("window.__icerik", null));
+        String test = getIntent() == null ? null : getIntent().getStringExtra("ota_adres");
+        if (test != null) { Icerik.adresAyarla(test); testZorla = true; }
+        icerik.baslat();
         final WebViewAssetLoader yukleyici = new WebViewAssetLoader.Builder()
-                .addPathHandler("/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .addPathHandler("/", icerik.isleyici(new WebViewAssetLoader.AssetsPathHandler(this)))
                 .build();
 
         web = new WebView(this);
@@ -89,8 +102,15 @@ public class AnaEkran extends Activity {
 
             @Override
             public void onPageFinished(WebView v, String adres) {
-                v.evaluateJavascript("JSON.stringify({bs: !!(window.BS && BS.app && BS.yazi), tur: window.BS && BS.reg ? Object.keys(BS.reg).length : 0, ses: AndroidApp.sesDurumu()})",
-                        deger -> Log.i(TAG, "HAZIR " + deger));
+                v.evaluateJavascript(HAZIR_JS, deger -> {
+                    Log.i(TAG, "HAZIR " + deger);
+                    if (hazirMi(deger)) { saglikBildir(true); return; }
+                    // Yavaş cihazda bir kez daha bak; yine hazır değilse yeni içerik geri alınır
+                    v.postDelayed(() -> v.evaluateJavascript(HAZIR_JS, d2 -> {
+                        Log.i(TAG, "HAZIR2 " + d2);
+                        saglikBildir(hazirMi(d2));
+                    }), 4000);
+                });
                 // Kayıtlı doğal ses bu cihazda çözülebiliyor mu (Ogg Opus)? Sonuç konsola: "KAYIT ok n=…"
                 v.evaluateJavascript("window.BS && BS.audio && BS.audio.kayitSina && BS.audio.kayitSina().then(r => console.log('KAYIT ' + r))", null);
             }
@@ -181,6 +201,7 @@ public class AnaEkran extends Activity {
             agDinleyici = new ConnectivityManager.NetworkCallback() {
                 @Override public void onAvailable(Network n) {
                     web.post(() -> { web.setNetworkAvailable(true); web.evaluateJavascript("window.__agGeldi && window.__agGeldi()", null); });
+                    icerik.denetle(false);
                 }
                 @Override public void onLost(Network n) { web.post(() -> web.setNetworkAvailable(false)); }
             };
@@ -190,8 +211,29 @@ public class AnaEkran extends Activity {
         }
     }
 
+    /** HAZIR_JS sonucu: evaluateJavascript JSON metnini bir kez daha tırnaklar. */
+    private static boolean hazirMi(String deger) {
+        try {
+            Object o = new JSONTokener(deger).nextValue();
+            return o instanceof String && new JSONObject((String) o).optBoolean("bs", false);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Sayfanın açılıp açılmadığını içerik güncellemesine bildirir; ilk açılıştan sonra güncelleme denetimini başlatır. */
+    private void saglikBildir(boolean iyi) {
+        if (icerik.saglik(iyi)) { web.post(() -> web.loadUrl(ADRES)); return; }
+        if (ilkAcilis) {
+            ilkAcilis = false;
+            final boolean z = testZorla;
+            web.postDelayed(() -> icerik.denetle(z), z ? 1000 : 8000);
+        }
+    }
+
     /** fonksiyon(metin) çağrısını UI iş parçacığında çalıştırır; metin JSON olarak kaçışlanır. */
     private void js(final String fonksiyon, final String arg) {
+        if (web == null) return;
         final String a = arg == null ? "null" : JSONObject.quote(arg);
         web.post(() -> web.evaluateJavascript("(" + fonksiyon + "||function(){})(" + a + ")", null));
     }
@@ -268,6 +310,12 @@ public class AnaEkran extends Activity {
 
         @JavascriptInterface public void ac(String adres) { runOnUiThread(() -> disAc(adres)); }
 
+        /** İçerik güncellemesi: {paket, aktif, hazir, uzak, apk, hata, kontrol, calisiyor} */
+        @JavascriptInterface public String icerikDurum() { return icerik.durum(); }
+        @JavascriptInterface public void icerikDenetle() { icerik.denetle(true); }
+        /** İnmiş yeni içeriğe hemen geçer (sayfa yeniden açılır). */
+        @JavascriptInterface public void icerikUygula() { runOnUiThread(() -> { if (icerik.gecis()) web.loadUrl(ADRES); }); }
+
         @JavascriptInterface public void qrTara() {
             runOnUiThread(() -> {
                 try {
@@ -317,16 +365,28 @@ public class AnaEkran extends Activity {
     }
 
     @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        String test = i.getStringExtra("ota_adres");
+        if (test != null) { Icerik.adresAyarla(test); icerik.denetle(true); }
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
         if (tts != null) tts.stop();
         web.onPause();
+        durduAn = System.currentTimeMillis();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         web.onResume();
+        if (durduAn > 0 && System.currentTimeMillis() - durduAn >= GECIS_ARA_MS && icerik.gecis()) web.loadUrl(ADRES);
+        durduAn = 0;
+        if (!ilkAcilis) icerik.denetle(false);
     }
 
     @Override
